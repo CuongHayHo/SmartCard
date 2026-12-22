@@ -1,0 +1,143 @@
+// ============================================================================
+// Comprehensive APDU Test Suite for Bai 4 (Student Record Management Applet)
+// Package AID: 11 22 33 44 55 04
+// Applet AID:  11 22 33 44 55 04 01
+// CLA:         0xA0
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 0. Select Applet
+// ----------------------------------------------------------------------------
+/select 11223344550401
+// Expected SW: 90 00
+
+// ============================================================================
+// TIER 2 - INITIAL STATE CHECK (BEFORE DATA IS WRITTEN)
+// ============================================================================
+
+// TC-BAI4-INIT-01: Attempt to read record before any record is set
+/send A002000000
+// Expected SW: 69 85
+
+// TC-BAI4-INIT-02: Attempt to read ID before any record is set
+/send A002010000
+// Expected SW: 69 85
+
+// TC-BAI4-INIT-03: Attempt to read full record via dedicated INS 0x06 before set
+/send A006000000
+// Expected SW: 69 85
+
+// ============================================================================
+// TIER 1 - INGESTION & RETRIEVAL WORKFLOW (STUDENT RECORD 1)
+// ============================================================================
+
+// TC-BAI4-INGEST-01: Ingest student record "B18DCAT001,Nguyen Van A,20/11/2000,Ha Noi"
+// String length = 41 bytes (0x29)
+// Hex: 42 31 38 44 43 41 54 30 30 31 2C 4E 67 75 79 65 6E 20 56 61 6E 20 41 2C 32 30 2F 31 31 2F 32 30 30 30 2C 48 61 20 4E 6F 69
+/send A001000029423138444341543030312C4E677579656E2056616E20412C32302F31312F323030302C4861204E6F69
+// Expected SW: 90 00
+
+// TC-BAI4-READ-01: Retrieve Full Record via INS 0x02 P1=0x00
+/send A002000000
+// Expected Data: 42 31 38 44 43 41 54 30 30 31 2C 4E 67 75 79 65 6E 20 56 61 6E 20 41 2C 32 30 2F 31 31 2F 32 30 30 30 2C 48 61 20 4E 6F 69
+// Expected SW: 90 00
+
+// TC-BAI4-READ-02: Retrieve Student ID via INS 0x02 P1=0x01 ("B18DCAT001")
+/send A002010000
+// Expected Data: 42 31 38 44 43 41 54 30 30 31
+// Expected SW: 90 00
+
+// TC-BAI4-READ-03: Retrieve Full Name via INS 0x02 P1=0x02 ("Nguyen Van A")
+/send A002020000
+// Expected Data: 4E 67 75 79 65 6E 20 56 61 6E 20 41
+// Expected SW: 90 00
+
+// TC-BAI4-READ-04: Retrieve Date of Birth via INS 0x02 P1=0x03 ("20/11/2000")
+/send A002030000
+// Expected Data: 32 30 2F 31 31 2F 32 30 30 30
+// Expected SW: 90 00
+
+// TC-BAI4-READ-05: Retrieve Hometown via INS 0x02 P1=0x04 ("Ha Noi")
+/send A002040000
+// Expected Data: 48 61 20 4E 6F 69
+// Expected SW: 90 00
+
+// TC-BAI4-READ-06: Retrieve Full Record via Dedicated INS 0x06
+/send A006000000
+// Expected Data: 42 31 38 44 43 41 54 30 30 31 2C 4E 67 75 79 65 6E 20 56 61 6E 20 41 2C 32 30 2F 31 31 2F 32 30 30 30 2C 48 61 20 4E 6F 69
+// Expected SW: 90 00
+
+// TC-BAI4-READ-07: Retrieve Full Name via Dedicated INS 0x03
+/send A003000000
+// Expected Data: 4E 67 75 79 65 6E 20 56 61 6E 20 41
+// Expected SW: 90 00
+
+// TC-BAI4-READ-08: Retrieve Date of Birth via Dedicated INS 0x04
+/send A004000000
+// Expected Data: 32 30 2F 31 31 2F 32 30 30 30
+// Expected SW: 90 00
+
+// TC-BAI4-READ-09: Retrieve Hometown via Dedicated INS 0x05
+/send A005000000
+// Expected Data: 48 61 20 4E 6F 69
+// Expected SW: 90 00
+
+// ============================================================================
+// TIER 3 - RECORD UPDATE & ATOMIC OVERWRITE WORKFLOW
+// ============================================================================
+
+// TC-BAI4-UPDATE-01: Update record with new student "AT160101,Tran Thi B,01/01/2002,Da Nang"
+// String length = 38 bytes (0x26)
+// Hex: 41 54 31 36 30 31 30 31 2C 54 72 61 6E 20 54 68 69 20 42 2C 30 31 2F 30 31 2F 32 30 30 32 2C 44 61 20 4E 61 6E 67
+/send A00100002641543136303130312C5472616E2054686920422C30312F30312F323030322C4461204E616E67
+// Expected SW: 90 00
+
+// TC-BAI4-UPDATE-02: Verify updated Student ID ("AT160101")
+/send A002010000
+// Expected Data: 41 54 31 36 30 31 30 31
+// Expected SW: 90 00
+
+// TC-BAI4-UPDATE-03: Verify updated Hometown ("Da Nang")
+/send A002040000
+// Expected Data: 44 61 20 4E 61 6E 67
+// Expected SW: 90 00
+
+// ============================================================================
+// TIER 2 - MALFORMED INPUT & DEFENSIVE ERROR CASES
+// ============================================================================
+
+// TC-BAI4-ERR-01: Malformed input with only 2 commas: "SV01,Nguyen A,2000" (17 bytes = 0x11)
+/send A001000011535630312C4E677579656E20412C32303030
+// Expected SW: 6A 80
+
+// TC-BAI4-ERR-02: Malformed input with 4 commas: "SV01,Nguyen A,2000,HN,Extra" (27 bytes = 0x1B)
+/send A00100001B535630312C4E677579656E20412C323030302C484E2C4578747261
+// Expected SW: 6A 80
+
+// TC-BAI4-ERR-03: Empty student ID: ",Nguyen A,2000,HN" (17 bytes = 0x11)
+/send A0010000112C4E677579656E20412C323030302C484E
+// Expected SW: 6A 80
+
+// TC-BAI4-ERR-04: Empty name: "SV01,,2000,HN" (13 bytes = 0x0D)
+/send A00100000D535630312C2C323030302C484E
+// Expected SW: 6A 80
+
+// TC-BAI4-ERR-05: Empty hometown: "SV01,Nguyen A,2000," (19 bytes = 0x13)
+/send A001000013535630312C4E677579656E20412C323030302C
+// Expected SW: 6A 80
+
+// TC-BAI4-ERR-06: Empty input payload (Lc = 0)
+/send A001000000
+// Expected SW: 67 00
+
+// TC-BAI4-ERR-07: Invalid P1 parameter on INS 0x02 (P1 = 0x05)
+/send A002050000
+// Expected SW: 6A 86
+
+// TC-BAI4-ERR-08: Invalid CLA (0x00 instead of 0xA0)
+/send 0002000000
+// Expected SW: 6E 00
+
+// TC-BAI4-ERR-09: Invalid INS 0x7F unsupported instruction)
+/send A07F000000
+// Expected SW: 6D 00

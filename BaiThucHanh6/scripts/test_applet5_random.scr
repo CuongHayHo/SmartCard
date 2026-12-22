@@ -1,0 +1,13 @@
+// Vi du 6.4: tao du lieu ngau nhien, moi lan mot ket qua khac
+/install bai6_Crypto.Applet5_Random
+/select 11223344550605
+/send 00000102
+// Expected Length: 10
+/send 00000102
+// Expected Length: 10
+// Expected Different
+/send 00000102
+// Expected Length: 10
+// Expected Different
+/send 00010102
+// Expected SW: 6D00

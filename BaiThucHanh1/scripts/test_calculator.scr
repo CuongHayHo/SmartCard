@@ -1,0 +1,224 @@
+// TEST SUITE: CALCULATOR (bai1.MTBT.Calculator)
+
+/select 11223344550000
+
+// TC-T1-CALC-ADD-01: Positive addition 2 + 3 = 5
+/send A000020302
+// Expected Data: 0005
+// Expected SW: 9000
+
+// TC-T1-CALC-ADD-02: Addition 10 + 20 = 30
+/send A0000A1402
+// Expected Data: 001E
+// Expected SW: 9000
+
+// TC-T1-CALC-ADD-03: Addition 50 + 75 = 125
+/send A000324B02
+// Expected Data: 007D
+// Expected SW: 9000
+
+// TC-T1-CALC-ADD-04: Addition 100 + 27 = 127
+/send A000641B02
+// Expected Data: 007F
+// Expected SW: 9000
+
+// TC-T1-CALC-ADD-05: Addition 1 + 1 = 2
+/send A000010102
+// Expected Data: 0002
+// Expected SW: 9000
+
+// TC-T1-CALC-SUB-01: Subtraction 5 - 2 = 3
+/send A001050202
+// Expected Data: 0003
+// Expected SW: 9000
+
+// TC-T1-CALC-SUB-02: Subtraction 20 - 10 = 10
+/send A001140A02
+// Expected Data: 000A
+// Expected SW: 9000
+
+// TC-T1-CALC-SUB-03: Subtraction 100 - 45 = 55
+/send A001642D02
+// Expected Data: 0037
+// Expected SW: 9000
+
+// TC-T1-CALC-SUB-04: Subtraction 50 - 50 = 0
+/send A001323202
+// Expected Data: 0000
+// Expected SW: 9000
+
+// TC-T1-CALC-SUB-05: Subtraction 127 - 1 = 126
+/send A0017F0102
+// Expected Data: 007E
+// Expected SW: 9000
+
+// TC-T1-CALC-MUL-01: Multiplication 2 * 3 = 6
+/send A002020302
+// Expected Data: 0006
+// Expected SW: 9000
+
+// TC-T1-CALC-MUL-02: Multiplication 5 * 6 = 30
+/send A002050602
+// Expected Data: 001E
+// Expected SW: 9000
+
+// TC-T1-CALC-MUL-03: Multiplication 10 * 10 = 100
+/send A0020A0A02
+// Expected Data: 0064
+// Expected SW: 9000
+
+// TC-T1-CALC-MUL-04: Multiplication 12 * 8 = 96
+/send A0020C0802
+// Expected Data: 0060
+// Expected SW: 9000
+
+// TC-T1-CALC-MUL-05: Multiplication 15 * 7 = 105
+/send A0020F0702
+// Expected Data: 0069
+// Expected SW: 9000
+
+// TC-T1-CALC-DIV-01: Division 9 / 3 = 3
+/send A003090302
+// Expected Data: 0003
+// Expected SW: 9000
+
+// TC-T1-CALC-DIV-02: Division 20 / 2 = 10
+/send A003140202
+// Expected Data: 000A
+// Expected SW: 9000
+
+// TC-T1-CALC-DIV-03: Division 50 / 5 = 10
+/send A003320502
+// Expected Data: 000A
+// Expected SW: 9000
+
+// TC-T1-CALC-DIV-04: Division 100 / 4 = 25
+/send A003640402
+// Expected Data: 0019
+// Expected SW: 9000
+
+// TC-T1-CALC-DIV-05: Division 7 / 2 = 3
+/send A003070202
+// Expected Data: 0003
+// Expected SW: 9000
+
+/select 11223344550000
+
+// TC-T2-CALC-ADD-01: Addition zero operands 0 + 0 = 0
+/send A000000002
+// Expected Data: 0000
+// Expected SW: 9000
+
+// TC-T2-CALC-ADD-02: Addition max signed operands 127 + 127 = 254
+/send A0007F7F02
+// Expected Data: 00FE
+// Expected SW: 9000
+
+// TC-T2-CALC-ADD-03: Addition wrong Le < 2
+/send A000020301
+// Expected SW: 6700
+
+// TC-T2-CALC-ADD-04: Addition invalid CLA 0x00
+/send 0000020302
+// Expected SW: 6E00
+
+// TC-T2-CALC-ADD-05: Addition invalid INS 0xFF
+/send A0FF020302
+// Expected SW: 6D00
+
+// TC-T2-CALC-SUB-01: Subtraction zero operands 0 - 0 = 0
+/send A001000002
+// Expected Data: 0000
+// Expected SW: 9000
+
+// TC-T2-CALC-SUB-02: Subtraction negative result 5 - 10 = -5
+/send A001050A02
+// Expected Data: FFFB
+// Expected SW: 9000
+
+// TC-T2-CALC-SUB-03: Subtraction wrong Le < 2
+/send A001050201
+// Expected SW: 6700
+
+// TC-T2-CALC-SUB-04: Subtraction invalid CLA 0xB0
+/send B001050202
+// Expected SW: 6E00
+
+// TC-T2-CALC-SUB-05: Subtraction invalid INS 0x05
+/send A005050202
+// Expected SW: 6D00
+
+// TC-T2-CALC-MUL-01: Multiplication zero operand 0 * 50 = 0
+/send A002003202
+// Expected Data: 0000
+// Expected SW: 9000
+
+// TC-T2-CALC-MUL-02: Multiplication max signed byte 127 * 127 = 16129
+/send A0027F7F02
+// Expected Data: 3F01
+// Expected SW: 9000
+
+// TC-T2-CALC-MUL-03: Multiplication identity 1 * 127 = 127
+/send A002017F02
+// Expected Data: 007F
+// Expected SW: 9000
+
+// TC-T2-CALC-MUL-04: Multiplication wrong Le < 2
+/send A002020301
+// Expected SW: 6700
+
+// TC-T2-CALC-MUL-05: Multiplication invalid CLA 0x80
+/send 8002020302
+// Expected SW: 6E00
+
+// TC-T2-CALC-DIV-01: Division by zero 9 / 0
+/send A003090002
+// Expected SW: 6984
+
+// TC-T2-CALC-DIV-02: Division by zero 0 / 0
+/send A003000002
+// Expected SW: 6984
+
+// TC-T2-CALC-DIV-03: Division numerator zero 0 / 10 = 0
+/send A003000A02
+// Expected Data: 0000
+// Expected SW: 9000
+
+// TC-T2-CALC-DIV-04: Division by 1: 127 / 1 = 127
+/send A0037F0102
+// Expected Data: 007F
+// Expected SW: 9000
+
+// TC-T2-CALC-DIV-05: Division wrong Le < 2
+/send A003090301
+// Expected SW: 6700
+
+/select 11223344550000
+
+// TC-T3-PAIR-01: Chained Calc Step 1: 10 + 20 = 30
+/send A0000A1402
+// Expected Data: 001E
+// Expected SW: 9000
+
+// TC-T3-PAIR-02: Chained Calc Step 2: 30 - 5 = 25
+/send A0011E0502
+// Expected Data: 0019
+// Expected SW: 9000
+
+// TC-T3-PAIR-03: Chained Calc Step 3: 25 * 4 = 100
+/send A002190402
+// Expected Data: 0064
+// Expected SW: 9000
+
+// TC-T3-PAIR-04: Chained Calc Step 4: 100 / 10 = 10
+/send A003640A02
+// Expected Data: 000A
+// Expected SW: 9000
+
+/select 11223344550000
+
+// TC-T4-SCEN-01: SCEN-01 Financial Ledger Addition 50 + 50 = 100
+/send A000323202
+// Expected Data: 0064
+// Expected SW: 9000
+

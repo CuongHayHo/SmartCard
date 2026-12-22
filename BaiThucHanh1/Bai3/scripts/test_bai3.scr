@@ -1,0 +1,133 @@
+// ============================================================================
+// Comprehensive APDU Test Suite for Bai 3 (Geometry Area Calculation Applet)
+// Package AID: 11 22 33 44 55 03
+// Applet AID:  11 22 33 44 55 03 01
+// CLA:         0xA0
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 0. Select Applet
+// ----------------------------------------------------------------------------
+/select 11223344550301
+// Expected SW: 90 00
+
+// ============================================================================
+// TIER 1 - FUNCTIONAL POSITIVE CASES (SQUARE & RECTANGLE)
+// ============================================================================
+
+// TC-BAI3-SQR-01: Square area side a = 5: 5 * 5 = 25 (0x0019)
+/send A001050002
+// Expected Data: 00 19
+// Expected SW: 90 00
+
+// TC-BAI3-SQR-02: Square area side a = 10: 10 * 10 = 100 (0x0064)
+/send A0010A0002
+// Expected Data: 00 64
+// Expected SW: 90 00
+
+// TC-BAI3-SQR-03: Square area side a = 50 (0x32): 50 * 50 = 2500 (0x09C4)
+/send A001320002
+// Expected Data: 09 C4
+// Expected SW: 90 00
+
+// TC-BAI3-SQR-04: Square area side a = 100 (0x64): 100 * 100 = 10000 (0x2710)
+/send A001640002
+// Expected Data: 27 10
+// Expected SW: 90 00
+
+// TC-BAI3-SQR-05: Square area side a = 128 (0x80 unsigned): 128 * 128 = 16384 (0x4000)
+/send A001800002
+// Expected Data: 40 00
+// Expected SW: 90 00
+
+// TC-BAI3-REC-01: Rectangle area length a = 4, width b = 6: 4 * 6 = 24 (0x0018)
+/send A002040602
+// Expected Data: 00 18
+// Expected SW: 90 00
+
+// TC-BAI3-REC-02: Rectangle area length a = 10, width b = 20 (0x14): 10 * 20 = 200 (0x00C8)
+/send A0020A1402
+// Expected Data: 00 C8
+// Expected SW: 90 00
+
+// TC-BAI3-REC-03: Rectangle area length a = 100 (0x64), width b = 50 (0x32): 100 * 50 = 5000 (0x1388)
+/send A002643202
+// Expected Data: 13 88
+// Expected SW: 90 00
+
+// TC-BAI3-REC-04: Rectangle area length a = 25 (0x19), width b = 40 (0x28): 25 * 40 = 1000 (0x03E8)
+/send A002192802
+// Expected Data: 03 E8
+// Expected SW: 90 00
+
+// TC-BAI3-REC-05: Rectangle area length a = 12 (0x0C), width b = 15 (0x0F): 12 * 15 = 180 (0x00B4)
+/send A0020C0F02
+// Expected Data: 00 B4
+// Expected SW: 90 00
+
+// ============================================================================
+// TIER 2 - BOUNDARY & CORNER CASES (OVERFLOW, ZERO, MALFORMED)
+// ============================================================================
+
+// TC-BAI3-BND-01: Square area a = 181 (0xB5): 181 * 181 = 32761 (0x7FF9)
+/send A001B50002
+// Expected Data: 7F F9
+// Expected SW: 90 00
+
+// TC-BAI3-BND-02: Canh 182: 33124 (0x8164), 2 byte khong dau
+/send A001B60002
+// Expected Data: 8164
+// Expected SW: 9000
+
+// TC-BAI3-BND-03: Canh 200: 40000 (0x9C40)
+/send A001C80002
+// Expected Data: 9C40
+// Expected SW: 9000
+
+// TC-BAI3-BND-04: Canh lon nhat 255: 65025 (0xFE01)
+/send A001FF0002
+// Expected Data: FE01
+// Expected SW: 9000
+
+// TC-BAI3-BND-05: Square area edge zero: a = 0 (0x00)
+/send A001000002
+// Expected SW: 6A 80
+
+// TC-BAI3-BND-06: Square command with non-zero P2 (P2 = 0x01)
+/send A001050102
+// Expected SW: 6A 86
+
+// TC-BAI3-BND-07: Rectangle area length zero: a = 0, b = 10
+/send A002000A02
+// Expected SW: 6A 80
+
+// TC-BAI3-BND-08: Rectangle area width zero: a = 10, b = 0
+/send A0020A0002
+// Expected SW: 6A 80
+
+// TC-BAI3-BND-09: Rectangle area both zero: a = 0, b = 0
+/send A002000002
+// Expected SW: 6A 80
+
+// TC-BAI3-BND-10: 200 x 200 = 40000 (0x9C40)
+/send A002C8C802
+// Expected Data: 9C40
+// Expected SW: 9000
+
+// TC-BAI3-BND-11: 181 x 182 = 32942 (0x80AE)
+/send A002B5B602
+// Expected Data: 80AE
+// Expected SW: 9000
+
+// TC-BAI3-BND-12: Rectangle area maximum single-byte length: a = 1 (0x01), b = 255 (0xFF): 1 * 255 = 255 (0x00FF)
+/send A00201FF02
+// Expected Data: 00 FF
+// Expected SW: 90 00
+
+// TC-BAI3-DEF-01: Invalid CLA (0x00 instead of 0xA0)
+/send 0001050002
+// Expected SW: 6E 00
+
+// TC-BAI3-DEF-02: Invalid INS (0xFF unsupported instruction)
+/send A0FF050002
+// Expected SW: 6D 00

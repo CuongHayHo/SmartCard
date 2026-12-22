@@ -1,0 +1,14 @@
+// ============================================================================
+// Setup Script for Bai 3 Applet (Geometry Area Calculation)
+// Package AID: 11 22 33 44 55 03
+// Applet AID:  11 22 33 44 55 03 01
+// ============================================================================
+
+// 1. Create Applet Instance (if supported by CAD / simulator environment)
+// CLA: 80, INS: B8, P1: 00, P2: 00, Lc: 08
+// Payload: 07 11 22 33 44 55 03 01 00
+/send 80B8000008071122334455030100
+
+// 2. Select Bai 3 Applet
+/select 11223344550301
+// Expected SW: 90 00

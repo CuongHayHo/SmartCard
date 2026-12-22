@@ -1,0 +1,131 @@
+// TEST SUITE: BAI 3 (baithuchanh1.bai3.Bai3Applet)
+
+/select 11223344550301
+
+// TC-T1-BAI3-SQR-01: Square Area a = 5 -> Area = 25 (0x0019)
+/send A001050002
+// Expected Data: 0019
+// Expected SW: 9000
+
+// TC-T1-BAI3-SQR-02: Square Area a = 10 -> Area = 100 (0x0064)
+/send A0010A0002
+// Expected Data: 0064
+// Expected SW: 9000
+
+// TC-T1-BAI3-SQR-03: Square Area a = 12 -> Area = 144 (0x0090)
+/send A0010C0002
+// Expected Data: 0090
+// Expected SW: 9000
+
+// TC-T1-BAI3-SQR-04: Square Area a = 20 -> Area = 400 (0x0190)
+/send A001140002
+// Expected Data: 0190
+// Expected SW: 9000
+
+// TC-T1-BAI3-SQR-05: Square Area a = 50 -> Area = 2500 (0x09C4)
+/send A001320002
+// Expected Data: 09C4
+// Expected SW: 9000
+
+// TC-T1-BAI3-REC-01: Rectangle Area 4 x 6 = 24 (0x0018)
+/send A002040602
+// Expected Data: 0018
+// Expected SW: 9000
+
+// TC-T1-BAI3-REC-02: Rectangle Area 10 x 20 = 200 (0x00C8)
+/send A0020A1402
+// Expected Data: 00C8
+// Expected SW: 9000
+
+// TC-T1-BAI3-REC-03: Rectangle Area 15 x 30 = 450 (0x01C2)
+/send A0020F1E02
+// Expected Data: 01C2
+// Expected SW: 9000
+
+// TC-T1-BAI3-REC-04: Rectangle Area 50 x 25 = 1250 (0x04E2)
+/send A002321902
+// Expected Data: 04E2
+// Expected SW: 9000
+
+// TC-T1-BAI3-REC-05: Rectangle Area 100 x 50 = 5000 (0x1388)
+/send A002643202
+// Expected Data: 1388
+// Expected SW: 9000
+
+/select 11223344550301
+
+// TC-T2-BAI3-SQR-01: Square Area side a = 0
+/send A001000002
+// Expected SW: 6A80
+
+// TC-T2-BAI3-SQR-02: Square Area boundary side a = 181 (32761)
+/send A001B50002
+// Expected Data: 7FF9
+// Expected SW: 9000
+
+// TC-T2-BAI3-SQR-03: Canh 182, dien tich 33124 (2 byte khong dau)
+/send A001B60002
+// Expected Data: 8164
+// Expected SW: 9000
+
+// TC-T2-BAI3-SQR-04: Square Area non-zero P2
+/send A001050102
+// Expected SW: 6A86
+
+// TC-T2-BAI3-SQR-05: Le nho hon do dai that, the T=0 bao lai do dai dung (6Cxx)
+/send A001050001
+// Expected Data: 0019
+// Expected SW: 9000
+
+// TC-T2-BAI3-REC-01: Rectangle Area side a = 0
+/send A002000A02
+// Expected SW: 6A80
+
+// TC-T2-BAI3-REC-02: Rectangle Area side b = 0
+/send A0020A0002
+// Expected SW: 6A80
+
+// TC-T2-BAI3-REC-03: 200 x 200 = 40000 (2 byte khong dau)
+/send A002C8C802
+// Expected Data: 9C40
+// Expected SW: 9000
+
+// TC-T2-BAI3-REC-04: Rectangle Area boundary product 181 x 181 = 32761
+/send A002B5B502
+// Expected Data: 7FF9
+// Expected SW: 9000
+
+// TC-T2-BAI3-REC-05: Le nho hon do dai that, the T=0 bao lai do dai dung (6Cxx)
+/send A0020A1401
+// Expected Data: 00C8
+// Expected SW: 9000
+
+/select 11223344550301
+
+// TC-T3-PAIR-09: Multi-shape Square a = 8 -> 64
+/send A001080002
+// Expected Data: 0040
+// Expected SW: 9000
+
+// TC-T3-PAIR-10: Multi-shape Rectangle 8 x 12 = 96
+/send A002080C02
+// Expected Data: 0060
+// Expected SW: 9000
+
+// TC-T3-PAIR-11: Multi-shape Square a = 16 -> 256
+/send A001100002
+// Expected Data: 0100
+// Expected SW: 9000
+
+// TC-T3-PAIR-12: Multi-shape Rectangle 16 x 25 = 400
+/send A002101902
+// Expected Data: 0190
+// Expected SW: 9000
+
+/select 11223344550301
+
+// TC-T4-SCEN-04: SCEN-04 Room Area 6 x 8 = 48 (0x0030)
+/send A002060802
+// Expected Data: 0030
+// Expected SW: 9000
+

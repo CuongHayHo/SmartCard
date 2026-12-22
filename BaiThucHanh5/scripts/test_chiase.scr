@@ -1,0 +1,43 @@
+// Lab 5: chia se doi tuong giua masterApp va slaveApp
+/install slavePack.slaveApp
+/install slavePack.slaveApp1
+
+// masterApp chua duoc cai
+/select 1122334455050101
+/send 00000102
+// Expected SW: 6985
+/select 1122334455050102
+/send 00000102
+// Expected SW: 6985
+
+/install masterPack.masterApp
+/select 1122334455050000
+/send 00000102
+/send 00010102
+// Expected SW: 6D00
+
+// 5.4: lay mang qua bo dem APDU
+/select 1122334455050101
+/send 00000102
+// Expected Data: 01 02 03 04 05
+// 5.5: truyen mang rieng cua slaveApp thi tuong lua chan
+/send 00010102
+// Expected SW: 6F00
+// kich ban 1: diem 8 va 9
+/send 00020102
+// Expected Data: 08
+/send 00030102
+// Expected SW: 6D00
+
+// kich ban 2: cac truong cua sinhVien
+/select 1122334455050102
+/send 00000102
+// Expected Data: 08
+/send 00010102
+// Expected SW: 6D00
+
+// sau khi reset van dung duoc
+/reset
+/select 1122334455050101
+/send 00000102
+// Expected Data: 01 02 03 04 05

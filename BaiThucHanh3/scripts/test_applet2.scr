@@ -1,0 +1,11 @@
+// Vi du 3.3: bien cuc bo va doi tuong tam thoi trong giao dich
+/install bai3_Transaction.Applet2
+/select 11223344550302
+
+/send 00000102
+// Expected Data: 00 00 00 02 04 06 01
+/send 00000102
+// Expected Data: 00 00 00 02 04 06 01
+
+/send 00010102
+// Expected SW: 6D00

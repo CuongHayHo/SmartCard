@@ -1,0 +1,101 @@
+// Bai tap 4.5: luu diem thi sinh vien
+/install bai4_InstallMethod.DiemThi aid=4449454D5F544849 params=5356303109
+/select 4449454D5F544849
+/send 00040000
+// Expected Data: 53 56 30 31 09
+
+// chua co diem nao
+/send 00010000
+// Expected Data:
+
+// nhap 3 mon nhu vi du cua de: [01 08 02 06 04 09]
+/send 0000000006010802060409
+// Expected Data: 01 08 02 06 04 09
+// nhap them mot mon
+/send 0000000002030A
+// Expected Data: 01 08 02 06 04 09 03 0A
+/send 00010000
+// Expected Data: 01 08 02 06 04 09 03 0A
+
+// trung ID mon: tu choi, danh sach giu nguyen
+/send 00000000020205
+// Expected SW: 6A80
+// cap thu hai trung thi cap thu nhat cung khong duoc luu
+/send 000000000405070101
+// Expected SW: 6A80
+// hai cap trung nhau trong cung mot lenh
+/send 000000000405070508
+// Expected SW: 6A80
+// diem 11, diem am
+/send 0000000002050B
+// Expected SW: 6A80
+/send 000000000205FF
+// Expected SW: 6A80
+// so byte le, khong co du lieu
+/send 00000000030501FF
+// Expected SW: 6700
+/send 00000000
+// Expected SW: 6700
+/send 00010000
+// Expected Data: 01 08 02 06 04 09 03 0A
+
+// sua diem
+/send 00020000020207
+// Expected Data: 01 08 02 07 04 09 03 0A
+/send 00020000020907
+// Expected SW: 6A83
+/send 0002000002020B
+// Expected SW: 6A80
+/send 000200000102
+// Expected SW: 6700
+
+// xoa mon o giua, dau, cuoi
+/send 000300000102
+// Expected Data: 01 08 04 09 03 0A
+/send 000300000101
+// Expected Data: 04 09 03 0A
+/send 000300000103
+// Expected Data: 04 09
+/send 000300000103
+// Expected SW: 6A83
+/send 00030000020401
+// Expected SW: 6700
+
+// diem luu trong EEPROM nen reset van con
+/reset
+/select 4449454D5F544849
+/send 00010000
+// Expected Data: 04 09
+
+// nhap cho du 9 mon, mon thu 10 bi tu choi
+/send 000000000E010102020303050506060707080A
+// Expected Data: 04 09 01 01 02 02 03 03 05 05 06 06 07 07 08 0A
+/send 000000000409090A0A
+// Expected SW: 6A84
+/send 00000000020900
+// Expected Data: 04 09 01 01 02 02 03 03 05 05 06 06 07 07 08 0A 09 00
+/send 00000000020A05
+// Expected SW: 6A84
+// nhieu cap hon so mon thi
+/send 00000000141101120213031404150516061707180819091A0A
+// Expected SW: 6A84
+
+// xoa het
+/send 000300000104
+/send 000300000101
+/send 000300000102
+/send 000300000103
+/send 000300000105
+/send 000300000106
+/send 000300000107
+/send 000300000108
+// Expected Data: 09 00
+/send 000300000109
+// Expected Data:
+/send 000300000109
+// Expected SW: 6A83
+/send 00000000020909
+// Expected Data: 09 09
+
+/send 00090000
+// Expected SW: 6D00

@@ -1,0 +1,46 @@
+// Bai tap 1: xac thuc PIN, PIN mac dinh 1234
+/install bai2_Object.XacThucPIN
+/select 11223344550202
+
+/send 00010000
+// Expected Data: 00
+
+// nhap sai 2 lan
+/send 000000000431313131
+// Expected SW: 6300
+/send 000000000439393939
+// Expected SW: 6300
+/send 00010000
+// Expected Data: 02
+
+// reset the giua chung, so lan sai van con
+/reset
+/select 11223344550202
+/send 00010000
+// Expected Data: 02
+/send 000000000430303030
+// Expected SW: 6300
+/send 00010000
+// Expected Data: 03
+
+// sai do dai cung tinh la mot lan sai
+/send 0000000003313233
+// Expected SW: 6300
+/send 00000000053132333435
+// Expected SW: 6300
+/send 00000000
+// Expected SW: 6300
+/send 00010000
+// Expected Data: 06
+
+// nhap dung thi dem lai tu 0
+/send 000000000431323334
+/send 00010000
+// Expected Data: 00
+/send 000000000431323335
+// Expected SW: 6300
+/send 00010000
+// Expected Data: 01
+
+/send 00050000
+// Expected SW: 6D00

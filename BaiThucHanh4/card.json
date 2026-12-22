@@ -1,0 +1,9 @@
+{
+  "packages": [
+    { "name": "bai4_InstallMethod", "aid": "112233445504",
+      "applets": {
+        "Applet2": "11223344550402",
+        "DiemThi": "11223344550403"
+      } }
+  ]
+}

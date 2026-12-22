@@ -1,0 +1,50 @@
+// ============================================================================
+// setup.scr - Setup and Applet Registration Script for Calculator
+// Target: Java Card Classic Edition Simulator (CREF / apdutool)
+// Package Name: bai1.MTBT
+// Package AID:  11 22 33 44 55 00
+// Applet Class: Calculator
+// Applet AID:   11 22 33 44 55 00 00
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Step 1: Power Up / Reset Card Simulator
+// ----------------------------------------------------------------------------
+powerup;
+
+// ----------------------------------------------------------------------------
+// Step 2: Create Applet Instance via JCRE Installer (Creation APDU for CREF)
+// CLA: 80 (Proprietary JCRE Installer)
+// INS: B8 (Create Applet Instance)
+// P1:  00, P2: 00
+// Lc:  10 (16 bytes payload)
+// Data breakdown:
+//   - Package AID Length: 06
+//   - Package AID:        11 22 33 44 55 00
+//   - Applet AID Length:  07
+//   - Applet AID:         11 22 33 44 55 00 00
+//   - Install Params Len: 00 (no custom params)
+// Le:  7F (Status Word response expected)
+// ----------------------------------------------------------------------------
+80 B8 00 00 10 06 11 22 33 44 55 00 07 11 22 33 44 55 00 00 00 7F;
+// Expected SW: 9000
+
+// ----------------------------------------------------------------------------
+// Step 3: Verify Applet Selection
+// ISO 7816-4 SELECT FILE by DF Name (Applet AID)
+// CLA: 00, INS: A4, P1: 04, P2: 00, Lc: 07, Data: 11 22 33 44 55 00 00, Le: 7F
+// ----------------------------------------------------------------------------
+00 A4 04 00 07 11 22 33 44 55 00 00 7F;
+// Expected SW: 9000
+
+// ----------------------------------------------------------------------------
+// Step 4: Power Down (Session clean up)
+// ----------------------------------------------------------------------------
+powerdown;
+
+// ============================================================================
+// Note for JCWDE Users:
+// When using JCWDE instead of CREF, configure jcwde.app with the following line:
+//   11.22.33.44.55.00.00 bai1.MTBT.Calculator
+// JCWDE automatically instantiates the applet at boot; Step 2 (80 B8) is omitted.
+// ============================================================================

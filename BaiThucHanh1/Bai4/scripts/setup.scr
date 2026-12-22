@@ -1,0 +1,14 @@
+// ============================================================================
+// Setup Script for Bai 4 Applet (Dynamic Student Record Management)
+// Package AID: 11 22 33 44 55 04
+// Applet AID:  11 22 33 44 55 04 01
+// ============================================================================
+
+// 1. Create Applet Instance (if supported by CAD / simulator environment)
+// CLA: 80, INS: B8, P1: 00, P2: 00, Lc: 08
+// Payload: 07 11 22 33 44 55 04 01 00
+/send 80B8000008071122334455040100
+
+// 2. Select Bai 4 Applet
+/select 11223344550401
+// Expected SW: 90 00

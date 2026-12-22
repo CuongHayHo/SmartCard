@@ -1,0 +1,18 @@
+// Vi du 3.2: huy giao dich khi i = 5
+/install bai3_Transaction.Applet1
+/select 11223344550301
+
+/send 00010102
+// Expected Data: 00 00 00 00 00 00 00 00 00 00
+/send 00000102
+/send 00010102
+// Expected Data: 00 00 00 00 00 00 06 07 08 09
+
+// buffer2 nam trong EEPROM nen reset the van con
+/reset
+/select 11223344550301
+/send 00010102
+// Expected Data: 00 00 00 00 00 00 06 07 08 09
+
+/send 00020102
+// Expected SW: 6D00

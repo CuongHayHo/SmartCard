@@ -1,0 +1,77 @@
+// =============================================================================
+// COMPREHENSIVE TEST SCRIPT FOR BAI 1 APPLET ("Xin chao, KMA")
+// Package: baithuchanh1.bai1 | Applet AID: 11 22 33 44 55 01 01
+// Expected Output Payload: 58 69 6E 20 63 68 61 6F 2C 20 4B 4D 41 ("Xin chao, KMA")
+// =============================================================================
+
+/select 11223344550101
+
+// =============================================================================
+// TIER 1 - FUNCTIONAL POSITIVE CASES
+// =============================================================================
+
+// TC-T1-BAI1-GREET-01: In cau chao voi Le=13 (0x0D)
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-BAI1-GREET-02: In cau chao voi Le=0 (256 bytes wildcard)
+/send A001000000
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-BAI1-GREET-03: In cau chao khong co Le (Case 1 short)
+/send A0010000
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-BAI1-GREET-04: Goi lap lai lan 1 (Idempotence 1)
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-BAI1-GREET-05: Goi lap lai lan 2 (Idempotence 2)
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// =============================================================================
+// TIER 2 - DEFENSE & ERROR HANDLING CASES
+// =============================================================================
+
+// TC-T2-BAI1-CLA-01: Sai ma CLA (dung 0x00 thay vi 0xA0)
+/send 000100000D
+// Expected SW: 6E00
+
+// TC-T2-BAI1-CLA-02: Sai ma CLA (dung 0x80 thay vi 0xA0)
+/send 800100000D
+// Expected SW: 6E00
+
+// TC-T2-BAI1-INS-01: Sai ma INS (INS 0x00 khong ton tai)
+/send A00000000D
+// Expected SW: 6D00
+
+// TC-T2-BAI1-INS-02: Sai ma INS (INS 0x02 khong ton tai)
+/send A00200000D
+// Expected SW: 6D00
+
+// TC-T2-BAI1-INS-03: Sai ma INS (INS 0xFF ranh gioi)
+/send A0FF00000D
+// Expected SW: 6D00
+
+// TC-T2-BAI1-P1-01: Tham so P1 khong hop le (P1 = 0x01)
+/send A00101000D
+// Expected SW: 6A86
+
+// TC-T2-BAI1-P2-01: Tham so P2 khong hop le (P2 = 0x01)
+/send A00100010D
+// Expected SW: 6A86
+
+// =============================================================================
+// TIER 4 - INTEGRATION & SCENARIO
+// =============================================================================
+
+// TC-T4-SCEN-02: He thong gui cau chao sau hang loat lenh loi
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000

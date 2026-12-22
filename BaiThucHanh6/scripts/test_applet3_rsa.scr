@@ -1,0 +1,26 @@
+// Vi du 6.2: ky va kiem tra chu ky RSA 1024
+/simulator jcardsim
+/install bai6_Crypto.Applet3_RSA
+/select 11223344550603
+
+// chua ky lan nao thi chu ky khong hop le
+/send 00010102
+// Expected Data: 00
+
+/send 00000102
+// Expected Length: 128
+/send 00010102
+// Expected Data: 01
+/send 00020102
+// Expected SW: 6D00
+
+// bo chon applet hay reset the thi du lieu da luu van con
+/install bai6_Crypto.Applet1
+/select 11223344550601
+/select 11223344550603
+/send 00010102
+// Expected Data: 01
+/reset
+/select 11223344550603
+/send 00010102
+// Expected Data: 01

@@ -1,0 +1,59 @@
+// TEST SUITE: BAI 1 (baithuchanh1.bai1.Bai1Applet)
+
+/select 11223344550101
+
+// TC-T1-BAI1-GREET-01: Greeting with Le=13
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-BAI1-GREET-02: Greeting with Le=0 (256 bytes max)
+/send A001000000
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-BAI1-GREET-03: Greeting without Le (Case 1 short)
+/send A0010000
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-BAI1-GREET-04: Greeting consecutive call 1
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-BAI1-GREET-05: Greeting consecutive call 2
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+/select 11223344550101
+
+// TC-T2-BAI1-GREET-01: Invalid CLA 0x00
+/send 000100000D
+// Expected SW: 6E00
+
+// TC-T2-BAI1-GREET-02: Invalid INS 0x02
+/send A00200000D
+// Expected SW: 6D00
+
+// TC-T2-BAI1-GREET-03: Non-zero P1 = 1
+/send A00101000D
+// Expected SW: 6A86
+
+// TC-T2-BAI1-GREET-04: Non-zero P2 = 5
+/send A00100050D
+// Expected SW: 6A86
+
+// TC-T2-BAI1-GREET-05: Le nho hon do dai that, the T=0 bao lai do dai dung (6Cxx)
+/send A001000005
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+/select 11223344550101
+
+// TC-T4-SCEN-02: SCEN-02 System Greeting & Handshake
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+

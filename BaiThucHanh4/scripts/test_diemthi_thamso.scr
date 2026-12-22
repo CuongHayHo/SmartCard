@@ -1,0 +1,28 @@
+// Bai tap 4.5: cac truong hop tham so cai dat
+// khong co tham so: SV01, 9 mon
+/install bai4_InstallMethod.DiemThi
+/select 11223344550403
+/send 00040000
+// Expected Data: 53 56 30 31 09
+
+// sinh vien SV02, 2 mon
+/install bai4_InstallMethod.DiemThi aid=1122334455040302 params=5356303202
+/select 1122334455040302
+/send 00040000
+// Expected Data: 53 56 30 32 02
+/send 000000000401080209
+// Expected Data: 01 08 02 09
+/send 00000000020307
+// Expected SW: 6A84
+
+// 127 mon la nhieu nhat
+/install bai4_InstallMethod.DiemThi aid=1122334455040303 params=535630337F
+/select 1122334455040303
+/send 00040000
+// Expected Data: 53 56 30 33 7F
+
+// so mon bang 0, tham so thieu byte: khong cai dat duoc
+/install bai4_InstallMethod.DiemThi aid=1122334455040304 params=5356303400
+// Expected SW: 6444
+/install bai4_InstallMethod.DiemThi aid=1122334455040305 params=535630
+// Expected SW: 6444

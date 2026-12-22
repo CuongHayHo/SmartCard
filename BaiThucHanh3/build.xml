@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="BaiThucHanh3" default="dist" basedir=".">
+    <description>bai3_Transaction: giao dich</description>
+
+    <!-- Tao file CAP trong dist -->
+    <target name="dist">
+        <exec executable="python" dir="${basedir}/.." failonerror="true">
+            <env key="PYTHONIOENCODING" value="utf-8"/>
+            <arg line="run_tests.py --build BaiThucHanh3"/>
+        </exec>
+    </target>
+    <target name="jar" depends="dist"/>
+    <target name="compile" depends="dist"/>
+
+    <!-- Chay cac script APDU tren the mo phong -->
+    <target name="run">
+        <exec executable="python" dir="${basedir}/.." failonerror="true">
+            <env key="PYTHONIOENCODING" value="utf-8"/>
+            <arg line="run_tests.py -v BaiThucHanh3"/>
+        </exec>
+    </target>
+    <target name="test" depends="run"/>
+
+    <target name="clean">
+        <delete dir="build"/>
+        <delete dir="dist"/>
+    </target>
+</project>

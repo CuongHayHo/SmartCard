@@ -1,0 +1,924 @@
+// ============================================================================
+// MASTER E2E APDU TEST SUITE - BAITHUCHANH1 (ALL 5 PROJECTS)
+// Four-Tier Architecture: Exactly 184 Total Tests
+// ============================================================================
+
+// ============================================================================
+// TIER 1 - FEATURE COVERAGE (HAPPY PATH - 80 TESTS)
+// ============================================================================
+
+/select 11223344550000
+
+// TC-T1-CALC-ADD-01: Positive addition 2 + 3 = 5
+/send A000020302
+// Expected Data: 0005
+// Expected SW: 9000
+
+// TC-T1-CALC-ADD-02: Addition 10 + 20 = 30
+/send A0000A1402
+// Expected Data: 001E
+// Expected SW: 9000
+
+// TC-T1-CALC-ADD-03: Addition 50 + 75 = 125
+/send A000324B02
+// Expected Data: 007D
+// Expected SW: 9000
+
+// TC-T1-CALC-ADD-04: Addition 100 + 27 = 127
+/send A000641B02
+// Expected Data: 007F
+// Expected SW: 9000
+
+// TC-T1-CALC-ADD-05: Addition 1 + 1 = 2
+/send A000010102
+// Expected Data: 0002
+// Expected SW: 9000
+
+// TC-T1-CALC-SUB-01: Subtraction 5 - 2 = 3
+/send A001050202
+// Expected Data: 0003
+// Expected SW: 9000
+
+// TC-T1-CALC-SUB-02: Subtraction 20 - 10 = 10
+/send A001140A02
+// Expected Data: 000A
+// Expected SW: 9000
+
+// TC-T1-CALC-SUB-03: Subtraction 100 - 45 = 55
+/send A001642D02
+// Expected Data: 0037
+// Expected SW: 9000
+
+// TC-T1-CALC-SUB-04: Subtraction 50 - 50 = 0
+/send A001323202
+// Expected Data: 0000
+// Expected SW: 9000
+
+// TC-T1-CALC-SUB-05: Subtraction 127 - 1 = 126
+/send A0017F0102
+// Expected Data: 007E
+// Expected SW: 9000
+
+// TC-T1-CALC-MUL-01: Multiplication 2 * 3 = 6
+/send A002020302
+// Expected Data: 0006
+// Expected SW: 9000
+
+// TC-T1-CALC-MUL-02: Multiplication 5 * 6 = 30
+/send A002050602
+// Expected Data: 001E
+// Expected SW: 9000
+
+// TC-T1-CALC-MUL-03: Multiplication 10 * 10 = 100
+/send A0020A0A02
+// Expected Data: 0064
+// Expected SW: 9000
+
+// TC-T1-CALC-MUL-04: Multiplication 12 * 8 = 96
+/send A0020C0802
+// Expected Data: 0060
+// Expected SW: 9000
+
+// TC-T1-CALC-MUL-05: Multiplication 15 * 7 = 105
+/send A0020F0702
+// Expected Data: 0069
+// Expected SW: 9000
+
+// TC-T1-CALC-DIV-01: Division 9 / 3 = 3
+/send A003090302
+// Expected Data: 0003
+// Expected SW: 9000
+
+// TC-T1-CALC-DIV-02: Division 20 / 2 = 10
+/send A003140202
+// Expected Data: 000A
+// Expected SW: 9000
+
+// TC-T1-CALC-DIV-03: Division 50 / 5 = 10
+/send A003320502
+// Expected Data: 000A
+// Expected SW: 9000
+
+// TC-T1-CALC-DIV-04: Division 100 / 4 = 25
+/send A003640402
+// Expected Data: 0019
+// Expected SW: 9000
+
+// TC-T1-CALC-DIV-05: Division 7 / 2 = 3
+/send A003070202
+// Expected Data: 0003
+// Expected SW: 9000
+
+/select 11223344550101
+
+// TC-T1-BAI1-GREET-01: Greeting with Le=13
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-BAI1-GREET-02: Greeting with Le=0 (256 bytes max)
+/send A001000000
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-BAI1-GREET-03: Greeting without Le (Case 1 short)
+/send A0010000
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-BAI1-GREET-04: Greeting consecutive call 1
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-BAI1-GREET-05: Greeting consecutive call 2
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+/select 11223344550201
+
+// TC-T1-BAI2-NAME-01: INS 0x01 with Le=12
+/send A00100000C
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T1-BAI2-NAME-02: INS 0x01 with Le=0
+/send A001000000
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T1-BAI2-NAME-03: INS 0x01 without Le
+/send A0010000
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T1-BAI2-NAME-04: INS 0x10 P1=1 with Le=12
+/send A01001000C
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T1-BAI2-NAME-05: INS 0x10 P1=1 with Le=0
+/send A010010000
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T1-BAI2-DOB-01: INS 0x02 with Le=10
+/send A00200000A
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-DOB-02: INS 0x02 with Le=0
+/send A002000000
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-DOB-03: INS 0x02 without Le
+/send A0020000
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-DOB-04: INS 0x10 P1=2 with Le=10
+/send A01002000A
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-DOB-05: INS 0x10 P1=2 with Le=0
+/send A010020000
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-BOTH-01: INS 0x03 with Le=23
+/send A003000017
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-BOTH-02: INS 0x03 with Le=0
+/send A003000000
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-BOTH-03: INS 0x03 without Le
+/send A0030000
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-BOTH-04: INS 0x10 P1=3 with Le=23
+/send A010030017
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-BOTH-05: INS 0x10 P1=3 with Le=0
+/send A010030000
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+
+/select 11223344550301
+
+// TC-T1-BAI3-SQR-01: Square Area a = 5 -> Area = 25 (0x0019)
+/send A001050002
+// Expected Data: 0019
+// Expected SW: 9000
+
+// TC-T1-BAI3-SQR-02: Square Area a = 10 -> Area = 100 (0x0064)
+/send A0010A0002
+// Expected Data: 0064
+// Expected SW: 9000
+
+// TC-T1-BAI3-SQR-03: Square Area a = 12 -> Area = 144 (0x0090)
+/send A0010C0002
+// Expected Data: 0090
+// Expected SW: 9000
+
+// TC-T1-BAI3-SQR-04: Square Area a = 20 -> Area = 400 (0x0190)
+/send A001140002
+// Expected Data: 0190
+// Expected SW: 9000
+
+// TC-T1-BAI3-SQR-05: Square Area a = 50 -> Area = 2500 (0x09C4)
+/send A001320002
+// Expected Data: 09C4
+// Expected SW: 9000
+
+// TC-T1-BAI3-REC-01: Rectangle Area 4 x 6 = 24 (0x0018)
+/send A002040602
+// Expected Data: 0018
+// Expected SW: 9000
+
+// TC-T1-BAI3-REC-02: Rectangle Area 10 x 20 = 200 (0x00C8)
+/send A0020A1402
+// Expected Data: 00C8
+// Expected SW: 9000
+
+// TC-T1-BAI3-REC-03: Rectangle Area 15 x 30 = 450 (0x01C2)
+/send A0020F1E02
+// Expected Data: 01C2
+// Expected SW: 9000
+
+// TC-T1-BAI3-REC-04: Rectangle Area 50 x 25 = 1250 (0x04E2)
+/send A002321902
+// Expected Data: 04E2
+// Expected SW: 9000
+
+// TC-T1-BAI3-REC-05: Rectangle Area 100 x 50 = 5000 (0x1388)
+/send A002643202
+// Expected Data: 1388
+// Expected SW: 9000
+
+/select 11223344550401
+
+// TC-T1-BAI4-IN-01: Ingest Profile 1 (SV01)
+/send A001000023535630312C4E677579656E2056616E20412C30312F30312F323030302C4861204E6F69
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ID-01: Retrieve ID of Profile 1
+/send A002010000
+// Expected Data: 53563031
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-NAME-01: Retrieve Name of Profile 1
+/send A002020000
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-DOB-01: Retrieve DOB of Profile 1
+/send A002030000
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-HOME-01: Retrieve Hometown of Profile 1
+/send A002040000
+// Expected Data: 4861204E6F69
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ALL-01: Retrieve Full Record of Profile 1
+/send A002000000
+// Expected Data: 535630312C4E677579656E2056616E20412C30312F30312F323030302C4861204E6F69
+// Expected SW: 9000
+
+// TC-T1-BAI4-IN-02: Ingest Profile 2 (SV02)
+/send A001000022535630322C5472616E2054686920422C31352F30352F323030312C4461204E616E67
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ID-02: Retrieve ID of Profile 2
+/send A002010000
+// Expected Data: 53563032
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-NAME-02: Retrieve Name of Profile 2
+/send A002020000
+// Expected Data: 5472616E205468692042
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-DOB-02: Retrieve DOB of Profile 2
+/send A002030000
+// Expected Data: 31352F30352F32303031
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-HOME-02: Retrieve Hometown of Profile 2
+/send A002040000
+// Expected Data: 4461204E616E67
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ALL-02: Retrieve Full Record of Profile 2
+/send A002000000
+// Expected Data: 535630322C5472616E2054686920422C31352F30352F323030312C4461204E616E67
+// Expected SW: 9000
+
+// TC-T1-BAI4-IN-03: Ingest Profile 3 (SV03)
+/send A001000022535630332C4C652056616E20432C32302F31302F313939392C4861692050686F6E67
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ID-03: Retrieve ID of Profile 3
+/send A002010000
+// Expected Data: 53563033
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-NAME-03: Retrieve Name of Profile 3
+/send A002020000
+// Expected Data: 4C652056616E2043
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-DOB-03: Retrieve DOB of Profile 3
+/send A002030000
+// Expected Data: 32302F31302F31393939
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-HOME-03: Retrieve Hometown of Profile 3
+/send A002040000
+// Expected Data: 4861692050686F6E67
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ALL-03: Retrieve Full Record of Profile 3
+/send A002000000
+// Expected Data: 535630332C4C652056616E20432C32302F31302F313939392C4861692050686F6E67
+// Expected SW: 9000
+
+// TC-T1-BAI4-IN-04: Ingest Profile 4 (SV04)
+/send A00100001E535630342C5068616D2054686920442C30322F30392F323030322C487565
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ID-04: Retrieve ID of Profile 4
+/send A002010000
+// Expected Data: 53563034
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-NAME-04: Retrieve Name of Profile 4
+/send A002020000
+// Expected Data: 5068616D205468692044
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-DOB-04: Retrieve DOB of Profile 4
+/send A002030000
+// Expected Data: 30322F30392F32303032
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-HOME-04: Retrieve Hometown of Profile 4
+/send A002040000
+// Expected Data: 487565
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ALL-04: Retrieve Full Record of Profile 4
+/send A002000000
+// Expected Data: 535630342C5068616D2054686920442C30322F30392F323030322C487565
+// Expected SW: 9000
+
+// TC-T1-BAI4-IN-05: Ingest Profile 5 (B18DCAT001)
+/send A00100002A423138444341543030312C486F616E672056616E20452C31302F31322F323030302C4E616D2044696E68
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ID-05: Retrieve ID of Profile 5
+/send A002010000
+// Expected Data: 42313844434154303031
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-NAME-05: Retrieve Name of Profile 5
+/send A002020000
+// Expected Data: 486F616E672056616E2045
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-DOB-05: Retrieve DOB of Profile 5
+/send A002030000
+// Expected Data: 31302F31322F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-HOME-05: Retrieve Hometown of Profile 5
+/send A002040000
+// Expected Data: 4E616D2044696E68
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ALL-05: Retrieve Full Record of Profile 5
+/send A002000000
+// Expected Data: 423138444341543030312C486F616E672056616E20452C31302F31322F323030302C4E616D2044696E68
+// Expected SW: 9000
+
+
+// ============================================================================
+// TIER 2 - BOUNDARY & CORNER CASES (80 TESTS)
+// ============================================================================
+
+/select 11223344550000
+
+// TC-T2-CALC-ADD-01: Addition zero operands 0 + 0 = 0
+/send A000000002
+// Expected Data: 0000
+// Expected SW: 9000
+
+// TC-T2-CALC-ADD-02: Addition max signed operands 127 + 127 = 254
+/send A0007F7F02
+// Expected Data: 00FE
+// Expected SW: 9000
+
+// TC-T2-CALC-ADD-03: Addition wrong Le < 2
+/send A000020301
+// Expected SW: 6700
+
+// TC-T2-CALC-ADD-04: Addition invalid CLA 0x00
+/send 0000020302
+// Expected SW: 6E00
+
+// TC-T2-CALC-ADD-05: Addition invalid INS 0xFF
+/send A0FF020302
+// Expected SW: 6D00
+
+// TC-T2-CALC-SUB-01: Subtraction zero operands 0 - 0 = 0
+/send A001000002
+// Expected Data: 0000
+// Expected SW: 9000
+
+// TC-T2-CALC-SUB-02: Subtraction negative result 5 - 10 = -5
+/send A001050A02
+// Expected Data: FFFB
+// Expected SW: 9000
+
+// TC-T2-CALC-SUB-03: Subtraction wrong Le < 2
+/send A001050201
+// Expected SW: 6700
+
+// TC-T2-CALC-SUB-04: Subtraction invalid CLA 0xB0
+/send B001050202
+// Expected SW: 6E00
+
+// TC-T2-CALC-SUB-05: Subtraction invalid INS 0x05
+/send A005050202
+// Expected SW: 6D00
+
+// TC-T2-CALC-MUL-01: Multiplication zero operand 0 * 50 = 0
+/send A002003202
+// Expected Data: 0000
+// Expected SW: 9000
+
+// TC-T2-CALC-MUL-02: Multiplication max signed byte 127 * 127 = 16129
+/send A0027F7F02
+// Expected Data: 3F01
+// Expected SW: 9000
+
+// TC-T2-CALC-MUL-03: Multiplication identity 1 * 127 = 127
+/send A002017F02
+// Expected Data: 007F
+// Expected SW: 9000
+
+// TC-T2-CALC-MUL-04: Multiplication wrong Le < 2
+/send A002020301
+// Expected SW: 6700
+
+// TC-T2-CALC-MUL-05: Multiplication invalid CLA 0x80
+/send 8002020302
+// Expected SW: 6E00
+
+// TC-T2-CALC-DIV-01: Division by zero 9 / 0
+/send A003090002
+// Expected SW: 6984
+
+// TC-T2-CALC-DIV-02: Division by zero 0 / 0
+/send A003000002
+// Expected SW: 6984
+
+// TC-T2-CALC-DIV-03: Division numerator zero 0 / 10 = 0
+/send A003000A02
+// Expected Data: 0000
+// Expected SW: 9000
+
+// TC-T2-CALC-DIV-04: Division by 1: 127 / 1 = 127
+/send A0037F0102
+// Expected Data: 007F
+// Expected SW: 9000
+
+// TC-T2-CALC-DIV-05: Division wrong Le < 2
+/send A003090301
+// Expected SW: 6700
+
+/select 11223344550101
+
+// TC-T2-BAI1-GREET-01: Invalid CLA 0x00
+/send 000100000D
+// Expected SW: 6E00
+
+// TC-T2-BAI1-GREET-02: Invalid INS 0x02
+/send A00200000D
+// Expected SW: 6D00
+
+// TC-T2-BAI1-GREET-03: Non-zero P1 = 1
+/send A00101000D
+// Expected SW: 6A86
+
+// TC-T2-BAI1-GREET-04: Non-zero P2 = 5
+/send A00100050D
+// Expected SW: 6A86
+
+// TC-T2-BAI1-GREET-05: Le nho hon do dai that, the T=0 bao lai do dai dung (6Cxx)
+/send A001000005
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+/select 11223344550201
+
+// TC-T2-BAI2-NAME-01: Invalid CLA 0x00
+/send 000100000C
+// Expected SW: 6E00
+
+// TC-T2-BAI2-NAME-02: Non-zero P1 in INS 0x01
+/send A00101000C
+// Expected SW: 6A86
+
+// TC-T2-BAI2-NAME-03: Non-zero P2 in INS 0x01
+/send A00100020C
+// Expected SW: 6A86
+
+// TC-T2-BAI2-NAME-04: Le nho hon do dai that, the T=0 bao lai do dai dung (6Cxx)
+/send A001000005
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T2-BAI2-NAME-05: Parameterized INS 0x10 non-zero P2
+/send A01001010C
+// Expected SW: 6A86
+
+// TC-T2-BAI2-DOB-01: Invalid CLA 0xB0
+/send B00200000A
+// Expected SW: 6E00
+
+// TC-T2-BAI2-DOB-02: Non-zero P1 in INS 0x02
+/send A00205000A
+// Expected SW: 6A86
+
+// TC-T2-BAI2-DOB-03: Non-zero P2 in INS 0x02
+/send A00200010A
+// Expected SW: 6A86
+
+// TC-T2-BAI2-DOB-04: Le nho hon do dai that, the T=0 bao lai do dai dung (6Cxx)
+/send A002000004
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T2-BAI2-DOB-05: Parameterized INS 0x10 with P1=0
+/send A01000000A
+// Expected SW: 6A86
+
+// TC-T2-BAI2-BOTH-01: Invalid CLA 0x80
+/send 8003000017
+// Expected SW: 6E00
+
+// TC-T2-BAI2-BOTH-02: Non-zero P1 in INS 0x03
+/send A003010017
+// Expected SW: 6A86
+
+// TC-T2-BAI2-BOTH-03: Non-zero P2 in INS 0x03
+/send A003008017
+// Expected SW: 6A86
+
+// TC-T2-BAI2-BOTH-04: Le nho hon do dai that, the T=0 bao lai do dai dung (6Cxx)
+/send A003000010
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+
+// TC-T2-BAI2-BOTH-05: Parameterized INS 0x10 with invalid P1=4
+/send A010040017
+// Expected SW: 6A86
+
+/select 11223344550301
+
+// TC-T2-BAI3-SQR-01: Square Area side a = 0
+/send A001000002
+// Expected SW: 6A80
+
+// TC-T2-BAI3-SQR-02: Square Area boundary side a = 181 (32761)
+/send A001B50002
+// Expected Data: 7FF9
+// Expected SW: 9000
+
+// TC-T2-BAI3-SQR-03: Canh 182, dien tich 33124 (2 byte khong dau)
+/send A001B60002
+// Expected Data: 8164
+// Expected SW: 9000
+
+// TC-T2-BAI3-SQR-04: Square Area non-zero P2
+/send A001050102
+// Expected SW: 6A86
+
+// TC-T2-BAI3-SQR-05: Le nho hon do dai that, the T=0 bao lai do dai dung (6Cxx)
+/send A001050001
+// Expected Data: 0019
+// Expected SW: 9000
+
+// TC-T2-BAI3-REC-01: Rectangle Area side a = 0
+/send A002000A02
+// Expected SW: 6A80
+
+// TC-T2-BAI3-REC-02: Rectangle Area side b = 0
+/send A0020A0002
+// Expected SW: 6A80
+
+// TC-T2-BAI3-REC-03: 200 x 200 = 40000 (2 byte khong dau)
+/send A002C8C802
+// Expected Data: 9C40
+// Expected SW: 9000
+
+// TC-T2-BAI3-REC-04: Rectangle Area boundary product 181 x 181 = 32761
+/send A002B5B502
+// Expected Data: 7FF9
+// Expected SW: 9000
+
+// TC-T2-BAI3-REC-05: Le nho hon do dai that, the T=0 bao lai do dai dung (6Cxx)
+/send A0020A1401
+// Expected Data: 00C8
+// Expected SW: 9000
+
+/select 11223344550401
+
+// TC-T2-BAI4-IN-01: Empty payload Lc = 0
+/send A001000000
+// Expected SW: 6700
+
+// TC-T2-BAI4-IN-02: Malformed payload missing commas
+/send A00100000E535630314E677579656E56616E41
+// Expected SW: 6A80
+
+// TC-T2-BAI4-IN-03: Malformed payload only 2 commas
+/send A00100001C535630312C4E677579656E2056616E20412C30312F30312F32303030
+// Expected SW: 6A80
+
+// TC-T2-BAI4-IN-04: Malformed payload empty field
+/send A001000017535630312C2C30312F30312F323030302C4861204E6F69
+// Expected SW: 6A80
+
+// TC-T2-BAI4-IN-05: Invalid CLA in ingest
+/send 0001000023535630312C4E677579656E2056616E20412C30312F30312F323030302C4861204E6F69
+// Expected SW: 6E00
+
+// TC-T2-BAI4-OUT-ID-01: Ho so luu o EEPROM nen van con sau khi chon lai applet
+/send A002010000
+// Expected Data: 42313844434154303031
+// Expected SW: 9000
+
+// SETUP: Ingest valid record for parameter validation
+/send A001000023535630312C4E677579656E2056616E20412C30312F30312F323030302C4861204E6F69
+
+// TC-T2-BAI4-OUT-ID-02: Invalid selector P1 = 5
+/send A002050000
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-ID-03: Non-zero P2 in ID query
+/send A002010100
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-ID-04: Invalid CLA in ID query
+/send 0002010000
+// Expected SW: 6E00
+
+// TC-T2-BAI4-OUT-ID-05: Invalid INS in ID query
+/send A0FF010000
+// Expected SW: 6D00
+
+// TC-T2-BAI4-OUT-NAME-01: Non-zero P2 in Name query
+/send A002020500
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-NAME-02: Invalid selector P1 = 0x0A
+/send A0020A0000
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-NAME-03: Invalid CLA in Name query
+/send B002020000
+// Expected SW: 6E00
+
+// TC-T2-BAI4-OUT-NAME-04: Invalid INS in Name query
+/send A007020000
+// Expected SW: 6D00
+
+// TC-T2-BAI4-OUT-NAME-05: Selector P1 = 0x06 out of bounds
+/send A002060000
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-DOB-01: Non-zero P2 in DOB query
+/send A002030100
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-DOB-02: Invalid selector P1 = 0xFF
+/send A002FF0000
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-DOB-03: Invalid CLA in DOB query
+/send 8002030000
+// Expected SW: 6E00
+
+// TC-T2-BAI4-OUT-DOB-04: Invalid INS in DOB query
+/send A009030000
+// Expected SW: 6D00
+
+// TC-T2-BAI4-OUT-DOB-05: Non-zero P2 with selector P1=3
+/send A002030200
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-HOME-01: Non-zero P2 in Hometown query
+/send A002040A00
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-HOME-02: Invalid selector P1 = 0x08
+/send A002080000
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-HOME-03: Invalid CLA in Hometown query
+/send 0002040000
+// Expected SW: 6E00
+
+// TC-T2-BAI4-OUT-HOME-04: Invalid INS in Hometown query
+/send A0AA040000
+// Expected SW: 6D00
+
+// TC-T2-BAI4-OUT-HOME-05: Non-zero P2 with selector P1=4
+/send A002040100
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-ALL-01: Non-zero P2 in Full Record query
+/send A002000100
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-ALL-02: Invalid CLA in Full Record query
+/send 9002000000
+// Expected SW: 6E00
+
+// TC-T2-BAI4-OUT-ALL-03: Invalid INS in Full Record query
+/send A0BB000000
+// Expected SW: 6D00
+
+// TC-T2-BAI4-OUT-ALL-04: Non-zero P2 variant 2
+/send A002008000
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-ALL-05: Invalid CLA variant 2
+/send B002000000
+// Expected SW: 6E00
+
+
+// ============================================================================
+// TIER 3 - CROSS-FEATURE COMBINATIONS (16 TESTS)
+// ============================================================================
+
+/select 11223344550000
+
+// TC-T3-PAIR-01: Chained Calc Step 1: 10 + 20 = 30
+/send A0000A1402
+// Expected Data: 001E
+// Expected SW: 9000
+
+// TC-T3-PAIR-02: Chained Calc Step 2: 30 - 5 = 25
+/send A0011E0502
+// Expected Data: 0019
+// Expected SW: 9000
+
+// TC-T3-PAIR-03: Chained Calc Step 3: 25 * 4 = 100
+/send A002190402
+// Expected Data: 0064
+// Expected SW: 9000
+
+// TC-T3-PAIR-04: Chained Calc Step 4: 100 / 10 = 10
+/send A003640A02
+// Expected Data: 000A
+// Expected SW: 9000
+
+/select 11223344550201
+
+// TC-T3-PAIR-05: Interleaved Bai 2 Query Name
+/send A001000000
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T3-PAIR-06: Interleaved Bai 2 Query DOB
+/send A002000000
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T3-PAIR-07: Interleaved Bai 2 Query Both
+/send A003000000
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+
+// TC-T3-PAIR-08: Interleaved Bai 2 Query Name with INS 0x10
+/send A010010000
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+/select 11223344550301
+
+// TC-T3-PAIR-09: Multi-shape Square a = 8 -> 64
+/send A001080002
+// Expected Data: 0040
+// Expected SW: 9000
+
+// TC-T3-PAIR-10: Multi-shape Rectangle 8 x 12 = 96
+/send A002080C02
+// Expected Data: 0060
+// Expected SW: 9000
+
+// TC-T3-PAIR-11: Multi-shape Square a = 16 -> 256
+/send A001100002
+// Expected Data: 0100
+// Expected SW: 9000
+
+// TC-T3-PAIR-12: Multi-shape Rectangle 16 x 25 = 400
+/send A002101902
+// Expected Data: 0190
+// Expected SW: 9000
+
+/select 11223344550401
+
+// TC-T3-PAIR-13: Student Lifecycle Ingest SV01
+/send A001000023535630312C4E677579656E2056616E20412C30312F30312F323030302C4861204E6F69
+// Expected SW: 9000
+
+// TC-T3-PAIR-14: Student Lifecycle Read ID -> SV01
+/send A002010000
+// Expected Data: 53563031
+// Expected SW: 9000
+
+// TC-T3-PAIR-15: Student Lifecycle Update to SV02
+/send A001000022535630322C5472616E2054686920422C31352F30352F323030312C4461204E616E67
+// Expected SW: 9000
+
+// TC-T3-PAIR-16: Student Lifecycle Read Updated Full Record
+/send A002000000
+// Expected Data: 535630322C5472616E2054686920422C31352F30352F323030312C4461204E616E67
+// Expected SW: 9000
+
+
+// ============================================================================
+// TIER 4 - REAL-WORLD APPLICATION SCENARIOS (8 TESTS)
+// ============================================================================
+
+/select 11223344550000
+
+// TC-T4-SCEN-01: SCEN-01 Financial Ledger Addition 50 + 50 = 100
+/send A000323202
+// Expected Data: 0064
+// Expected SW: 9000
+
+/select 11223344550101
+
+// TC-T4-SCEN-02: SCEN-02 System Greeting & Handshake
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+/select 11223344550201
+
+// TC-T4-SCEN-03: SCEN-03 Gate Verification Combined Info
+/send A003000017
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+
+/select 11223344550301
+
+// TC-T4-SCEN-04: SCEN-04 Room Area 6 x 8 = 48 (0x0030)
+/send A002060802
+// Expected Data: 0030
+// Expected SW: 9000
+
+/select 11223344550401
+
+// TC-T4-SCEN-05: SCEN-05 Fresh Student Enrollment
+/send A0010000244B4D4130312C44616E672056616E204E616D2C31322F31322F323030312C4861204E6F69
+// Expected SW: 9000
+
+// TC-T4-SCEN-06: SCEN-06 Student Profile Relocation Update
+/send A00100002C4B4D4130312C44616E672056616E204E616D2C31322F31322F323030312C545020486F20436869204D696E68
+// Expected SW: 9000
+
+/select 11223344550000
+
+// SETUP: Trigger error prior to recovery
+/send A003090002
+// Expected SW: 6984
+
+// TC-T4-SCEN-07: SCEN-07 Immediate Calculation Recovery 10 + 10 = 20
+/send A0000A0A02
+// Expected Data: 0014
+// Expected SW: 9000
+
+/select 11223344550101
+
+// TC-T4-SCEN-08: SCEN-08 Full Campus Day Terminal Greeting
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+

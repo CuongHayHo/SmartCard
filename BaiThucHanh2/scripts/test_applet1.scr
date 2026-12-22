@@ -1,0 +1,26 @@
+// Vi du 2.3: doi tuong lien tuc va doi tuong tam thoi
+/install bai2_Object.Applet1
+/install bai2_Object.XacThucPIN
+
+/select 11223344550201
+// vua cai dat, moi gia tri deu bang 0
+/send 00000000
+// Expected Data: 00 00 00 00 00 00 00
+/send 00010000
+/send 00000000
+// Expected Data: 09 01 02 03 04 05 06
+
+// Kich ban 1: chon applet khac roi chon lai, buffer1 bi xoa
+/select 11223344550202
+/select 11223344550201
+/send 00000000
+// Expected Data: 09 01 02 00 00 05 06
+
+// Kich ban 2: reset the, ca buffer1 va buffer2 bi xoa
+/reset
+/select 11223344550201
+/send 00000000
+// Expected Data: 09 01 02 00 00 00 00
+
+/send 00020000
+// Expected SW: 6D00

@@ -1,0 +1,173 @@
+// TEST SUITE: BAI 2 (baithuchanh1.bai2.Bai2Applet)
+
+/select 11223344550201
+
+// TC-T1-BAI2-NAME-01: INS 0x01 with Le=12
+/send A00100000C
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T1-BAI2-NAME-02: INS 0x01 with Le=0
+/send A001000000
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T1-BAI2-NAME-03: INS 0x01 without Le
+/send A0010000
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T1-BAI2-NAME-04: INS 0x10 P1=1 with Le=12
+/send A01001000C
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T1-BAI2-NAME-05: INS 0x10 P1=1 with Le=0
+/send A010010000
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T1-BAI2-DOB-01: INS 0x02 with Le=10
+/send A00200000A
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-DOB-02: INS 0x02 with Le=0
+/send A002000000
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-DOB-03: INS 0x02 without Le
+/send A0020000
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-DOB-04: INS 0x10 P1=2 with Le=10
+/send A01002000A
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-DOB-05: INS 0x10 P1=2 with Le=0
+/send A010020000
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-BOTH-01: INS 0x03 with Le=23
+/send A003000017
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-BOTH-02: INS 0x03 with Le=0
+/send A003000000
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-BOTH-03: INS 0x03 without Le
+/send A0030000
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-BOTH-04: INS 0x10 P1=3 with Le=23
+/send A010030017
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI2-BOTH-05: INS 0x10 P1=3 with Le=0
+/send A010030000
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+
+/select 11223344550201
+
+// TC-T2-BAI2-NAME-01: Invalid CLA 0x00
+/send 000100000C
+// Expected SW: 6E00
+
+// TC-T2-BAI2-NAME-02: Non-zero P1 in INS 0x01
+/send A00101000C
+// Expected SW: 6A86
+
+// TC-T2-BAI2-NAME-03: Non-zero P2 in INS 0x01
+/send A00100020C
+// Expected SW: 6A86
+
+// TC-T2-BAI2-NAME-04: Le nho hon do dai that, the T=0 bao lai do dai dung (6Cxx)
+/send A001000005
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T2-BAI2-NAME-05: Parameterized INS 0x10 non-zero P2
+/send A01001010C
+// Expected SW: 6A86
+
+// TC-T2-BAI2-DOB-01: Invalid CLA 0xB0
+/send B00200000A
+// Expected SW: 6E00
+
+// TC-T2-BAI2-DOB-02: Non-zero P1 in INS 0x02
+/send A00205000A
+// Expected SW: 6A86
+
+// TC-T2-BAI2-DOB-03: Non-zero P2 in INS 0x02
+/send A00200010A
+// Expected SW: 6A86
+
+// TC-T2-BAI2-DOB-04: Le nho hon do dai that, the T=0 bao lai do dai dung (6Cxx)
+/send A002000004
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T2-BAI2-DOB-05: Parameterized INS 0x10 with P1=0
+/send A01000000A
+// Expected SW: 6A86
+
+// TC-T2-BAI2-BOTH-01: Invalid CLA 0x80
+/send 8003000017
+// Expected SW: 6E00
+
+// TC-T2-BAI2-BOTH-02: Non-zero P1 in INS 0x03
+/send A003010017
+// Expected SW: 6A86
+
+// TC-T2-BAI2-BOTH-03: Non-zero P2 in INS 0x03
+/send A003008017
+// Expected SW: 6A86
+
+// TC-T2-BAI2-BOTH-04: Le nho hon do dai that, the T=0 bao lai do dai dung (6Cxx)
+/send A003000010
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+
+// TC-T2-BAI2-BOTH-05: Parameterized INS 0x10 with invalid P1=4
+/send A010040017
+// Expected SW: 6A86
+
+/select 11223344550201
+
+// TC-T3-PAIR-05: Interleaved Bai 2 Query Name
+/send A001000000
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T3-PAIR-06: Interleaved Bai 2 Query DOB
+/send A002000000
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T3-PAIR-07: Interleaved Bai 2 Query Both
+/send A003000000
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+
+// TC-T3-PAIR-08: Interleaved Bai 2 Query Name with INS 0x10
+/send A010010000
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+/select 11223344550201
+
+// TC-T4-SCEN-03: SCEN-03 Gate Verification Combined Info
+/send A003000017
+// Expected Data: 4E677579656E2056616E20412030312F30312F32303030
+// Expected SW: 9000
+

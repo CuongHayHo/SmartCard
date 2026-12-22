@@ -1,0 +1,12 @@
+{
+  "packages": [
+    { "name": "bai6_Crypto", "aid": "112233445506",
+      "applets": {
+        "Applet1": "11223344550601",
+        "Applet2": "11223344550602",
+        "Applet3_RSA": "11223344550603",
+        "Applet4_Cipher": "11223344550604",
+        "Applet5_Random": "11223344550605"
+      } }
+  ]
+}

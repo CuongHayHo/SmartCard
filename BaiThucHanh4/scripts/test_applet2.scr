@@ -1,0 +1,19 @@
+// Vi du 4.4: cai dat voi AID DIEM_THI, tham so SV01 va 9 mon
+/install bai4_InstallMethod.Applet2 aid=4449454D5F544849 params=5356303109
+/select 4449454D5F544849
+/send 00000102
+// Expected Data: 53 56 30 31 09
+/send 00010102
+// Expected SW: 6D00
+
+// sinh vien khac, AID khac
+/install bai4_InstallMethod.Applet2 aid=1122334455040202 params=5356303205
+/select 1122334455040202
+/send 00000102
+// Expected Data: 53 56 30 32 05
+
+// khong truyen tham so thi dung gia tri mac dinh
+/install bai4_InstallMethod.Applet2
+/select 11223344550402
+/send 00000102
+// Expected Data: 53 56 30 31 09

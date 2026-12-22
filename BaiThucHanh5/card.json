@@ -1,0 +1,11 @@
+{
+  "packages": [
+    { "name": "masterPack", "aid": "11223344550500",
+      "applets": { "masterApp": "1122334455050000" } },
+    { "name": "slavePack", "aid": "11223344550501",
+      "applets": {
+        "slaveApp": "1122334455050101",
+        "slaveApp1": "1122334455050102"
+      } }
+  ]
+}

@@ -1,0 +1,30 @@
+# Kết quả build, chạy run_tests.py hoặc Ant là có lại
+build/
+build-*/
+dist/
+*.class
+__pycache__/
+*.pyc
+
+# Công cụ tải về, khoảng 150 MB. Cách tải lại: tools/README.md
+tools/jdk8/
+tools/sdks/
+tools/jcardsim/classes/
+tools/jcardsim/*.jar
+
+# Cấu hình riêng của từng máy
+**/nbproject/private/
+.claude/settings.local.json
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+
+# Ghi chú cá nhân
+/LOG.md
+
+# Tài liệu môn học và phần soạn lại từ bài giảng
+/documents/
+*.pdf
+/HANDBOOK_JAVACARD.md
+/skills/

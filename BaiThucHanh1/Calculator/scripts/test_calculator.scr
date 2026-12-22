@@ -1,0 +1,220 @@
+// ============================================================================
+// test_calculator.scr - Comprehensive APDU Test Suite for Calculator Applet
+// Target: BaiThucHanh1/Calculator (bai1.MTBT.Calculator)
+// AID:    11 22 33 44 55 00 00
+// CLA:    0xA0
+// ============================================================================
+
+// Khoi dong cap nguon simulator
+
+// ============================================================================
+// 0. Applet Selection (ISO 7816-4 SELECT FILE by AID)
+// ============================================================================
+// CLA: 00, INS: A4, P1: 04, P2: 00, Lc: 07, AID: 11 22 33 44 55 00 00, Le: 7F
+/select 11223344550000
+// Expected SW: 9000
+
+// ============================================================================
+// Case 1: INS_CONG (0x00) - Phep Cong (P1 + P2)
+// ============================================================================
+
+// TC-CALC-ADD-01: Phep cong thong thuong: 15 + 25 = 40 (0x0028)
+// P1 = 0x0F (15), P2 = 0x19 (25), Le = 0x02
+/send A0000F1902
+// Expected Data: 0028
+// Expected SW: 9000
+
+// TC-CALC-ADD-02: Phep cong hai so 0: 0 + 0 = 0 (0x0000)
+// P1 = 0x00 (0), P2 = 0x00 (0), Le = 0x02
+/send A000000002
+// Expected Data: 0000
+// Expected SW: 9000
+
+// TC-CALC-ADD-03: Phep cong so duong voi 0: 42 + 0 = 42 (0x002A)
+// P1 = 0x2A (42), P2 = 0x00 (0), Le = 0x02
+/send A0002A0002
+// Expected Data: 002A
+// Expected SW: 9000
+
+// TC-CALC-ADD-04: Phep cong so am voi so duong: (-10) + 30 = 20 (0x0014)
+// P1 = 0xF6 (-10), P2 = 0x1E (30), Le = 0x02
+/send A000F61E02
+// Expected Data: 0014
+// Expected SW: 9000
+
+// TC-CALC-ADD-05: Phep cong sinh ket qua am: (-40) + 15 = -25 (0xFFE7)
+// P1 = 0xD8 (-40), P2 = 0x0F (15), Le = 0x02
+/send A000D80F02
+// Expected Data: FFE7
+// Expected SW: 9000
+
+// TC-CALC-ADD-06: Phep cong gia tri bien byte duong: 127 + 127 = 254 (0x00FE)
+// P1 = 0x7F (127), P2 = 0x7F (127), Le = 0x02
+/send A0007F7F02
+// Expected Data: 00FE
+// Expected SW: 9000
+
+// ============================================================================
+// Case 2: INS_TRU (0x01) - Phep Tru (P1 - P2)
+// ============================================================================
+
+// TC-CALC-SUB-01: Phep tru thong thuong: 50 - 20 = 30 (0x001E)
+// P1 = 0x32 (50), P2 = 0x14 (20), Le = 0x02
+/send A001321402
+// Expected Data: 001E
+// Expected SW: 9000
+
+// TC-CALC-SUB-02: Phep tru sinh ket qua am: 10 - 20 = -10 (0xFFF6)
+// P1 = 0x0A (10), P2 = 0x14 (20), Le = 0x02
+/send A0010A1402
+// Expected Data: FFF6
+// Expected SW: 9000
+
+// TC-CALC-SUB-03: Phep tru hai so bang nhau sinh ket qua 0: 75 - 75 = 0 (0x0000)
+// P1 = 0x4B (75), P2 = 0x4B (75), Le = 0x02
+/send A0014B4B02
+// Expected Data: 0000
+// Expected SW: 9000
+
+// TC-CALC-SUB-04: Phep tru voi so 0: 64 - 0 = 64 (0x0040)
+// P1 = 0x40 (64), P2 = 0x00 (0), Le = 0x02
+/send A001400002
+// Expected Data: 0040
+// Expected SW: 9000
+
+// TC-CALC-SUB-05: Phep tru voi so tru la so am: 10 - (-5) = 15 (0x000F)
+// P1 = 0x0A (10), P2 = 0xFB (-5), Le = 0x02
+/send A0010AFB02
+// Expected Data: 000F
+// Expected SW: 9000
+
+// TC-CALC-SUB-06: Phep tru bien cuc tieu: (-128) - 1 = -129 (0xFF7F)
+// P1 = 0x80 (-128), P2 = 0x01 (1), Le = 0x02
+/send A001800102
+// Expected Data: FF7F
+// Expected SW: 9000
+
+// ============================================================================
+// Case 3: INS_NHAN (0x02) - Phep Nhan (P1 * P2)
+// ============================================================================
+
+// TC-CALC-MUL-01: Phep nhan thong thuong: 6 * 7 = 42 (0x002A)
+// P1 = 0x06 (6), P2 = 0x07 (7), Le = 0x02
+/send A002060702
+// Expected Data: 002A
+// Expected SW: 9000
+
+// TC-CALC-MUL-02: Phep nhan voi so 0: 25 * 0 = 0 (0x0000)
+// P1 = 0x19 (25), P2 = 0x00 (0), Le = 0x02
+/send A002190002
+// Expected Data: 0000
+// Expected SW: 9000
+
+// TC-CALC-MUL-03: Phep nhan 0 voi so khac: 0 * 99 = 0 (0x0000)
+// P1 = 0x00 (0), P2 = 0x63 (99), Le = 0x02
+/send A002006302
+// Expected Data: 0000
+// Expected SW: 9000
+
+// TC-CALC-MUL-04: Phep nhan so duong voi so am: 5 * (-8) = -40 (0xFFD8)
+// P1 = 0x05 (5), P2 = 0xF8 (-8), Le = 0x02
+/send A00205F802
+// Expected Data: FFD8
+// Expected SW: 9000
+
+// TC-CALC-MUL-05: Phep nhan hai so am ra so duong: (-6) * (-7) = 42 (0x002A)
+// P1 = 0xFA (-6), P2 = 0xF9 (-7), Le = 0x02
+/send A002FAF902
+// Expected Data: 002A
+// Expected SW: 9000
+
+// TC-CALC-MUL-06: Phep nhan gia tri lon: 100 * 100 = 10000 (0x2710)
+// P1 = 0x64 (100), P2 = 0x64 (100), Le = 0x02
+/send A002646402
+// Expected Data: 2710
+// Expected SW: 9000
+
+// ============================================================================
+// Case 4: INS_CHIA (0x03) - Phep Chia (P1 / P2)
+// ============================================================================
+
+// TC-CALC-DIV-01: Phep chia het: 100 / 5 = 20 (0x0014)
+// P1 = 0x64 (100), P2 = 0x05 (5), Le = 0x02
+/send A003640502
+// Expected Data: 0014
+// Expected SW: 9000
+
+// TC-CALC-DIV-02: Phep chia co du: 7 / 2 = 3 (0x0003)
+// P1 = 0x07 (7), P2 = 0x02 (2), Le = 0x02
+/send A003070202
+// Expected Data: 0003
+// Expected SW: 9000
+
+// TC-CALC-DIV-03: Phep chia so 0 cho so duong: 0 / 15 = 0 (0x0000)
+// P1 = 0x00 (0), P2 = 0x0F (15), Le = 0x02
+/send A003000F02
+// Expected Data: 0000
+// Expected SW: 9000
+
+// TC-CALC-DIV-04: Phep chia so am cho so duong: (-50) / 5 = -10 (0xFFF6)
+// P1 = 0xCE (-50), P2 = 0x05 (5), Le = 0x02
+/send A003CE0502
+// Expected Data: FFF6
+// Expected SW: 9000
+
+// TC-CALC-DIV-05: Phep chia tu so nho hon mau so: 3 / 10 = 0 (0x0000)
+// P1 = 0x03 (3), P2 = 0x0A (10), Le = 0x02
+/send A003030A02
+// Expected Data: 0000
+// Expected SW: 9000
+
+// ============================================================================
+// Case 5: Defensive Check - Chia cho 0 (Division by Zero)
+// ============================================================================
+
+// TC-CALC-ERR-DIV0: Chia cho 0 -> Ky vong ma trang thai 0x6984 (SW_DATA_INVALID)
+// P1 = 0x0A (10), P2 = 0x00 (0), Le = 0x02
+/send A0030A0002
+// Expected SW: 6984
+
+// ============================================================================
+// Case 6: Protocol Check - Sai ma lop CLA (Invalid CLA)
+// ============================================================================
+
+// TC-CALC-ERR-CLA: CLA = 0x80 thay vi 0xA0 -> Ky vong 0x6E00 (SW_CLA_NOT_SUPPORTED)
+// CLA = 0x80, INS = 0x00, P1 = 0x0F, P2 = 0x19, Le = 0x02
+/send 80000F1902
+// Expected SW: 6E00
+
+// ============================================================================
+// Case 7: Protocol Check - Sai ma lenh INS (Invalid INS)
+// ============================================================================
+
+// TC-CALC-ERR-INS: INS = 0x05 khong ho tro -> Ky vong 0x6D00 (SW_INS_NOT_SUPPORTED)
+// CLA = 0xA0, INS = 0x05, P1 = 0x0F, P2 = 0x19, Le = 0x02
+/send A0050F1902
+// Expected SW: 6D00
+
+// ============================================================================
+// Case 8: Protocol Check - Sai do dai Le (Wrong Le)
+// ============================================================================
+
+// TC-CALC-ERR-LE: Le = 0x01 (< 2) -> Ky vong 0x6700 (SW_WRONG_LENGTH)
+// CLA = 0xA0, INS = 0x00, P1 = 0x0F, P2 = 0x19, Le = 0x01
+/send A0000F1901
+// Expected SW: 6700
+
+// Ket thuc cap nguon simulator
+
+// ============================================================================
+// Bon lenh mau trong tai lieu muc 1.5, dang 4 byte
+// ============================================================================
+
+/send A0000203
+// Expected Data: 0005
+/send A0010502
+// Expected Data: 0003
+/send A0020203
+// Expected Data: 0006
+/send A0030903
+// Expected Data: 0003

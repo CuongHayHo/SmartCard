@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Bai1" default="dist" basedir=".">
+    <description>NetBeans Ant Build Script for Java Card Applet Bài 1 (Xin chao, KMA).</description>
+
+    <!-- 1. Environment Variables Resolution -->
+    <property environment="env"/>
+
+    <!-- 2. Load User/Machine-specific Overrides (if present) -->
+    <property file="nbproject/private/project.properties"/>
+
+    <!-- 3. Robust Multi-tier Java Card SDK (JC_HOME) Resolution -->
+    <!-- Priority 1: env.JC_HOME if valid and contains lib/api.jar -->
+    <condition property="jc.home" value="${env.JC_HOME}">
+        <and>
+            <isset property="env.JC_HOME"/>
+            <not><equals arg1="${env.JC_HOME}" arg2=""/></not>
+            <available file="${env.JC_HOME}/lib/api.jar"/>
+        </and>
+    </condition>
+
+    <!-- Priority 1.5: Suite shared lib directory (BaiThucHanh1/lib) -->
+    <condition property="jc.home" value="${basedir}/..">
+        <available file="${basedir}/../lib/api.jar"/>
+    </condition>
+
+    <!-- Priority 2: Standard Installation Paths -->
+    <condition property="jc.home" value="C:/Java_Card_Kit-2_2_2">
+        <available file="C:/Java_Card_Kit-2_2_2/lib/api.jar"/>
+    </condition>
+    <condition property="jc.home" value="C:/JavaCardSDK">
+        <available file="C:/JavaCardSDK/lib/api.jar"/>
+    </condition>
+    <condition property="jc.home" value="${user.home}/jcdk">
+        <available file="${user.home}/jcdk/lib/api.jar"/>
+    </condition>
+
+    <!-- Priority 3: Project local lib directory -->
+    <condition property="jc.home" value="${basedir}">
+        <available file="${basedir}/lib/api.jar"/>
+    </condition>
+
+    <!-- Default fallback candidate -->
+    <property name="jc.home" value="C:/Java_Card_Kit-2_2_2"/>
+
+    <!-- 4. Compiler Compliance Settings (Java 8 bytecode supported on modern JDKs & JC 3.x) -->
+    <property name="javac.source" value="1.8"/>
+    <property name="javac.target" value="1.8"/>
+    <property name="javac.encoding" value="UTF-8"/>
+    <property name="javac.compilerargs" value="-g -Xlint:-options"/>
+    <property name="javac.deprecation" value="false"/>
+
+    <!-- 5. Load Project Properties -->
+    <property file="nbproject/project.properties"/>
+
+    <!-- Java Card Tools Classpath -->
+    <path id="jc.tools.classpath">
+        <pathelement location="${jc.home}/lib/tools.jar"/>
+        <pathelement location="${jc.home}/lib/converter.jar"/>
+        <pathelement location="${jc.home}/lib/api.jar"/>
+        <pathelement location="${jc.home}/lib/offcardverifier.jar"/>
+        <fileset dir="${jc.home}/lib" erroronmissingdir="false">
+            <include name="*.jar"/>
+        </fileset>
+    </path>
+
+    <!-- Export path for package dependencies -->
+    <property name="jc.export.path" value="${jc.home}/api_export_files;${dist.dir}"/>
+
+    <!-- Target: init -->
+    <target name="init" description="Initialize build directories">
+        <mkdir dir="${build.classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+        <available file="${jc.home}/lib/api.jar" property="jc.sdk.present"/>
+    </target>
+
+    <!-- Target: check-sdk -->
+    <target name="check-sdk" depends="init" description="Verify Java Card SDK presence">
+        <fail message="ERROR: Java Card SDK was not found at '${jc.home}'. Please configure the environment variable JC_HOME or set 'jc.home' in nbproject/private/project.properties to point to your Java Card Development Kit directory.">
+            <condition>
+                <not>
+                    <isset property="jc.sdk.present"/>
+                </not>
+            </condition>
+        </fail>
+        <echo message="[JC_SDK] Using Java Card SDK: ${jc.home}"/>
+        <echo message="[JC_SDK] Java Card API:      ${jc.home}/lib/api.jar"/>
+    </target>
+
+    <!-- Target: clean -->
+    <target name="clean" description="Clean build artifacts">
+        <echo message="[CLEAN] Removing ${build.dir} and ${dist.dir}..."/>
+        <delete dir="${build.dir}" failonerror="false"/>
+        <delete dir="${dist.dir}" failonerror="false"/>
+    </target>
+
+    <!-- Target: compile -->
+    <target name="compile" depends="init,check-sdk" description="Compile Java Card source files">
+        <echo message="[COMPILE] Compiling ${application.title} sources against Java Card API..."/>
+        <javac srcdir="${src.dir}"
+               destdir="${build.classes.dir}"
+               source="${javac.source}"
+               target="${javac.target}"
+               encoding="${javac.encoding}"
+               includeantruntime="false"
+               debug="true"
+               deprecation="${javac.deprecation}">
+            <classpath>
+                <pathelement location="${jc.home}/lib/api.jar"/>
+            </classpath>
+            <compilerarg line="${javac.compilerargs}"/>
+        </javac>
+    </target>
+
+    <!-- Target: jar -->
+    <target name="jar" depends="compile" description="Package compiled classes into JAR archive">
+        <echo message="[JAR] Packaging class files into ${dist.jar}..."/>
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}">
+            <manifest>
+                <attribute name="Application-Title" value="${application.title}"/>
+                <attribute name="Application-Vendor" value="${application.vendor}"/>
+                <attribute name="JavaCard-Package-Name" value="${package.name}"/>
+                <attribute name="JavaCard-Package-AID" value="${package.aid}"/>
+                <attribute name="JavaCard-Applet-Name" value="${applet.name}"/>
+                <attribute name="JavaCard-Applet-AID" value="${applet.aid}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <!-- Target: convert -->
+    <target name="convert" depends="compile" description="Convert compiled classes into CAP, EXP, and JCA files">
+        <available file="${jc.home}/lib/converter.jar" property="converter.present"/>
+        <antcall target="invoke-converter"/>
+        <antcall target="skip-converter"/>
+    </target>
+
+    <target name="invoke-converter" if="converter.present" description="Invoke Java Card Converter when converter.jar is present">
+        <echo message="[CONVERT] Converting classes to Java Card CAP format..."/>
+        <echo message="          Package: ${package.name} (${package.aid}) v${package.version}"/>
+        <echo message="          Applet:  ${applet.name} (${applet.aid})"/>
+        <java classname="com.sun.javacard.converter.Converter" fork="true" failonerror="true" maxmemory="256m">
+            <classpath refid="jc.tools.classpath"/>
+            <arg line="-classdir &quot;${build.classes.dir}&quot;"/>
+            <arg line="-exportpath &quot;${jc.export.path}&quot;"/>
+            <arg line="-d &quot;${dist.dir}&quot;"/>
+            <arg line="-out CAP EXP JCA"/>
+            <arg line="-applet ${applet.aid} ${applet.name}"/>
+            <arg line="-noint"/>
+            <arg line="${package.name} ${package.aid} ${package.version}"/>
+        </java>
+        <echo message="[CONVERT] CAP file successfully generated in ${dist.dir}/${package.path}/javacard/"/>
+    </target>
+
+    <target name="skip-converter" unless="converter.present" description="Fallback when converter.jar is absent">
+        <echo message="[CONVERT] Java Card SDK converter.jar not detected at ${jc.home}/lib/converter.jar."/>
+        <echo message="[CONVERT] Compiled class files packaged into ${dist.jar}."/>
+    </target>
+
+    <!-- Target: dist -->
+    <target name="dist" depends="jar,convert" description="Produce distribution package">
+        <echo message="================================================================"/>
+        <echo message=" Build and packaging successful for ${application.title}!"/>
+        <echo message=" JAR File: ${dist.jar}"/>
+        <echo message=" Output Directory: ${dist.dir}"/>
+        <echo message="================================================================"/>
+    </target>
+
+    <!-- Target: run -->
+    <target name="run" depends="dist" description="Run guidance for NetBeans Run action">
+        <echo message="================================================================"/>
+        <echo message="[Java Card Execution Information]"/>
+        <echo message="Java Card Applets execute inside a smart card chip or simulator."/>
+        <echo message="To run and test ${applet.name}:"/>
+        <echo message="1. Start simulator: cref.exe -p 9025 (or jcwde)"/>
+        <echo message="2. Send APDU scripts using apdutool:"/>
+        <echo message="   apdutool -p 9025 scripts/setup.scr"/>
+        <echo message="   apdutool -p 9025 scripts/test_bai1.scr"/>
+        <echo message="================================================================"/>
+    </target>
+
+    <!-- Target: test -->
+    <target name="test" depends="dist" description="Run APDU test scripts guidance">
+        <echo message="Testing is performed via APDU test scripts in 'scripts/' directory."/>
+    </target>
+
+    <!-- Target: simulate -->
+    <target name="simulate" depends="dist" description="Run APDU test script using apdutool against simulator">
+        <property name="script.test" value="scripts/test_bai1.scr"/>
+        <echo message="[SIMULATE] Executing ${script.test} via apdutool on port 9025..."/>
+        <java classname="com.sun.javacard.apdutool.Main" fork="true" failonerror="false">
+            <classpath>
+                <pathelement location="${jc.home}/lib/apdutool.jar"/>
+                <pathelement location="${jc.home}/lib/apduio.jar"/>
+            </classpath>
+            <arg line="-nobanner"/>
+            <arg line="${script.test}"/>
+        </java>
+    </target>
+
+    <!-- Target: run-single & debug-single (Support Run/Debug File in NetBeans) -->
+    <target name="run-single" depends="compile">
+        <fail unless="run.class">Must set run.class</fail>
+        <echo message="Running ${run.class}..."/>
+        <java classname="${run.class}" fork="true" failonerror="true">
+            <classpath>
+                <pathelement location="${file.reference.api.jar}"/>
+                <pathelement path="${build.classes.dir}"/>
+            </classpath>
+        </java>
+    </target>
+    <target name="run.single" depends="run-single"/>
+
+    <target name="debug-single" depends="compile">
+        <fail unless="run.class">Must set run.class</fail>
+        <nbjpdastart name="${run.class}" addressproperty="jpda.address" transport="dt_socket">
+            <classpath>
+                <pathelement location="${file.reference.api.jar}"/>
+                <pathelement path="${build.classes.dir}"/>
+            </classpath>
+        </nbjpdastart>
+        <java classname="${run.class}" fork="true">
+            <jvmarg value="-Xdebug"/>
+            <jvmarg value="-Xrunjdwp:transport=dt_socket,address=${jpda.address}"/>
+            <classpath>
+                <pathelement location="${file.reference.api.jar}"/>
+                <pathelement path="${build.classes.dir}"/>
+            </classpath>
+        </java>
+    </target>
+    <target name="debug.single" depends="debug-single"/>
+</project>

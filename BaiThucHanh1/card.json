@@ -1,0 +1,16 @@
+{
+  "packages": [
+    { "name": "bai1.MTBT", "aid": "112233445500", "src": "Calculator/src",
+      "applets": { "Calculator": "11223344550000" } },
+    { "name": "baithuchanh1.bai1", "aid": "112233445501", "src": "Bai1/src",
+      "applets": { "Bai1Applet": "11223344550101" } },
+    { "name": "baithuchanh1.bai2", "aid": "112233445502", "src": "Bai2/src",
+      "applets": { "Bai2Applet": "11223344550201" } },
+    { "name": "baithuchanh1.bai3", "aid": "112233445503", "src": "Bai3/src",
+      "applets": { "Bai3Applet": "11223344550301" } },
+    { "name": "baithuchanh1.bai4", "aid": "112233445504", "src": "Bai4/src",
+      "applets": { "Bai4Applet": "11223344550401" } },
+    { "name": "bai7_APDU_Extended", "aid": "112233445507", "src": "APDU_Extended/src",
+      "applets": { "Applet1": "11223344550701" } }
+  ]
+}

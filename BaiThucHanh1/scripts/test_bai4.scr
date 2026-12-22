@@ -1,0 +1,305 @@
+// TEST SUITE: BAI 4 (baithuchanh1.bai4.Bai4Applet)
+
+/select 11223344550401
+
+// TC-T1-BAI4-IN-01: Ingest Profile 1 (SV01)
+/send A001000023535630312C4E677579656E2056616E20412C30312F30312F323030302C4861204E6F69
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ID-01: Retrieve ID of Profile 1
+/send A002010000
+// Expected Data: 53563031
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-NAME-01: Retrieve Name of Profile 1
+/send A002020000
+// Expected Data: 4E677579656E2056616E2041
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-DOB-01: Retrieve DOB of Profile 1
+/send A002030000
+// Expected Data: 30312F30312F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-HOME-01: Retrieve Hometown of Profile 1
+/send A002040000
+// Expected Data: 4861204E6F69
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ALL-01: Retrieve Full Record of Profile 1
+/send A002000000
+// Expected Data: 535630312C4E677579656E2056616E20412C30312F30312F323030302C4861204E6F69
+// Expected SW: 9000
+
+// TC-T1-BAI4-IN-02: Ingest Profile 2 (SV02)
+/send A001000022535630322C5472616E2054686920422C31352F30352F323030312C4461204E616E67
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ID-02: Retrieve ID of Profile 2
+/send A002010000
+// Expected Data: 53563032
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-NAME-02: Retrieve Name of Profile 2
+/send A002020000
+// Expected Data: 5472616E205468692042
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-DOB-02: Retrieve DOB of Profile 2
+/send A002030000
+// Expected Data: 31352F30352F32303031
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-HOME-02: Retrieve Hometown of Profile 2
+/send A002040000
+// Expected Data: 4461204E616E67
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ALL-02: Retrieve Full Record of Profile 2
+/send A002000000
+// Expected Data: 535630322C5472616E2054686920422C31352F30352F323030312C4461204E616E67
+// Expected SW: 9000
+
+// TC-T1-BAI4-IN-03: Ingest Profile 3 (SV03)
+/send A001000022535630332C4C652056616E20432C32302F31302F313939392C4861692050686F6E67
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ID-03: Retrieve ID of Profile 3
+/send A002010000
+// Expected Data: 53563033
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-NAME-03: Retrieve Name of Profile 3
+/send A002020000
+// Expected Data: 4C652056616E2043
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-DOB-03: Retrieve DOB of Profile 3
+/send A002030000
+// Expected Data: 32302F31302F31393939
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-HOME-03: Retrieve Hometown of Profile 3
+/send A002040000
+// Expected Data: 4861692050686F6E67
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ALL-03: Retrieve Full Record of Profile 3
+/send A002000000
+// Expected Data: 535630332C4C652056616E20432C32302F31302F313939392C4861692050686F6E67
+// Expected SW: 9000
+
+// TC-T1-BAI4-IN-04: Ingest Profile 4 (SV04)
+/send A00100001E535630342C5068616D2054686920442C30322F30392F323030322C487565
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ID-04: Retrieve ID of Profile 4
+/send A002010000
+// Expected Data: 53563034
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-NAME-04: Retrieve Name of Profile 4
+/send A002020000
+// Expected Data: 5068616D205468692044
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-DOB-04: Retrieve DOB of Profile 4
+/send A002030000
+// Expected Data: 30322F30392F32303032
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-HOME-04: Retrieve Hometown of Profile 4
+/send A002040000
+// Expected Data: 487565
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ALL-04: Retrieve Full Record of Profile 4
+/send A002000000
+// Expected Data: 535630342C5068616D2054686920442C30322F30392F323030322C487565
+// Expected SW: 9000
+
+// TC-T1-BAI4-IN-05: Ingest Profile 5 (B18DCAT001)
+/send A00100002A423138444341543030312C486F616E672056616E20452C31302F31322F323030302C4E616D2044696E68
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ID-05: Retrieve ID of Profile 5
+/send A002010000
+// Expected Data: 42313844434154303031
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-NAME-05: Retrieve Name of Profile 5
+/send A002020000
+// Expected Data: 486F616E672056616E2045
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-DOB-05: Retrieve DOB of Profile 5
+/send A002030000
+// Expected Data: 31302F31322F32303030
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-HOME-05: Retrieve Hometown of Profile 5
+/send A002040000
+// Expected Data: 4E616D2044696E68
+// Expected SW: 9000
+
+// TC-T1-BAI4-OUT-ALL-05: Retrieve Full Record of Profile 5
+/send A002000000
+// Expected Data: 423138444341543030312C486F616E672056616E20452C31302F31322F323030302C4E616D2044696E68
+// Expected SW: 9000
+
+/select 11223344550401
+
+// TC-T2-BAI4-IN-01: Empty payload Lc = 0
+/send A001000000
+// Expected SW: 6700
+
+// TC-T2-BAI4-IN-02: Malformed payload missing commas
+/send A00100000E535630314E677579656E56616E41
+// Expected SW: 6A80
+
+// TC-T2-BAI4-IN-03: Malformed payload only 2 commas
+/send A00100001C535630312C4E677579656E2056616E20412C30312F30312F32303030
+// Expected SW: 6A80
+
+// TC-T2-BAI4-IN-04: Malformed payload empty field
+/send A001000017535630312C2C30312F30312F323030302C4861204E6F69
+// Expected SW: 6A80
+
+// TC-T2-BAI4-IN-05: Invalid CLA in ingest
+/send 0001000023535630312C4E677579656E2056616E20412C30312F30312F323030302C4861204E6F69
+// Expected SW: 6E00
+
+// TC-T2-BAI4-OUT-ID-01: Ho so luu o EEPROM nen van con sau khi chon lai applet
+/send A002010000
+// Expected Data: 42313844434154303031
+// Expected SW: 9000
+
+// SETUP: Ingest valid record for parameter validation
+/send A001000023535630312C4E677579656E2056616E20412C30312F30312F323030302C4861204E6F69
+
+// TC-T2-BAI4-OUT-ID-02: Invalid selector P1 = 5
+/send A002050000
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-ID-03: Non-zero P2 in ID query
+/send A002010100
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-ID-04: Invalid CLA in ID query
+/send 0002010000
+// Expected SW: 6E00
+
+// TC-T2-BAI4-OUT-ID-05: Invalid INS in ID query
+/send A0FF010000
+// Expected SW: 6D00
+
+// TC-T2-BAI4-OUT-NAME-01: Non-zero P2 in Name query
+/send A002020500
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-NAME-02: Invalid selector P1 = 0x0A
+/send A0020A0000
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-NAME-03: Invalid CLA in Name query
+/send B002020000
+// Expected SW: 6E00
+
+// TC-T2-BAI4-OUT-NAME-04: Invalid INS in Name query
+/send A007020000
+// Expected SW: 6D00
+
+// TC-T2-BAI4-OUT-NAME-05: Selector P1 = 0x06 out of bounds
+/send A002060000
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-DOB-01: Non-zero P2 in DOB query
+/send A002030100
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-DOB-02: Invalid selector P1 = 0xFF
+/send A002FF0000
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-DOB-03: Invalid CLA in DOB query
+/send 8002030000
+// Expected SW: 6E00
+
+// TC-T2-BAI4-OUT-DOB-04: Invalid INS in DOB query
+/send A009030000
+// Expected SW: 6D00
+
+// TC-T2-BAI4-OUT-DOB-05: Non-zero P2 with selector P1=3
+/send A002030200
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-HOME-01: Non-zero P2 in Hometown query
+/send A002040A00
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-HOME-02: Invalid selector P1 = 0x08
+/send A002080000
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-HOME-03: Invalid CLA in Hometown query
+/send 0002040000
+// Expected SW: 6E00
+
+// TC-T2-BAI4-OUT-HOME-04: Invalid INS in Hometown query
+/send A0AA040000
+// Expected SW: 6D00
+
+// TC-T2-BAI4-OUT-HOME-05: Non-zero P2 with selector P1=4
+/send A002040100
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-ALL-01: Non-zero P2 in Full Record query
+/send A002000100
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-ALL-02: Invalid CLA in Full Record query
+/send 9002000000
+// Expected SW: 6E00
+
+// TC-T2-BAI4-OUT-ALL-03: Invalid INS in Full Record query
+/send A0BB000000
+// Expected SW: 6D00
+
+// TC-T2-BAI4-OUT-ALL-04: Non-zero P2 variant 2
+/send A002008000
+// Expected SW: 6A86
+
+// TC-T2-BAI4-OUT-ALL-05: Invalid CLA variant 2
+/send B002000000
+// Expected SW: 6E00
+
+/select 11223344550401
+
+// TC-T3-PAIR-13: Student Lifecycle Ingest SV01
+/send A001000023535630312C4E677579656E2056616E20412C30312F30312F323030302C4861204E6F69
+// Expected SW: 9000
+
+// TC-T3-PAIR-14: Student Lifecycle Read ID -> SV01
+/send A002010000
+// Expected Data: 53563031
+// Expected SW: 9000
+
+// TC-T3-PAIR-15: Student Lifecycle Update to SV02
+/send A001000022535630322C5472616E2054686920422C31352F30352F323030312C4461204E616E67
+// Expected SW: 9000
+
+// TC-T3-PAIR-16: Student Lifecycle Read Updated Full Record
+/send A002000000
+// Expected Data: 535630322C5472616E2054686920422C31352F30352F323030312C4461204E616E67
+// Expected SW: 9000
+
+/select 11223344550401
+
+// TC-T4-SCEN-05: SCEN-05 Fresh Student Enrollment
+/send A0010000244B4D4130312C44616E672056616E204E616D2C31322F31322F323030312C4861204E6F69
+// Expected SW: 9000
+
+// TC-T4-SCEN-06: SCEN-06 Student Profile Relocation Update
+/send A00100002C4B4D4130312C44616E672056616E204E616D2C31322F31322F323030312C545020486F20436869204D696E68
+// Expected SW: 9000
+

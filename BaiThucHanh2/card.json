@@ -1,0 +1,10 @@
+{
+  "packages": [
+    { "name": "bai2_Object", "aid": "112233445502",
+      "applets": {
+        "Applet1": "11223344550201",
+        "XacThucPIN": "11223344550202",
+        "NhapSinhVien": "11223344550203"
+      } }
+  ]
+}

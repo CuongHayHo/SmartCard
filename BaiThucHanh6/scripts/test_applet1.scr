@@ -1,0 +1,9 @@
+// Vi du 6.1: SHA-1 cua 01 02 03 04 05 06 07
+/install bai6_Crypto.Applet1
+/select 11223344550601
+/send 00000102
+// Expected Data: 8C 1F 28 FC 2F 48 C2 71 D6 C4 98 F0 F2 49 CD DE 36 5C 54 C5
+/send 00000102
+// Expected Data: 8C 1F 28 FC 2F 48 C2 71 D6 C4 98 F0 F2 49 CD DE 36 5C 54 C5
+/send 00010102
+// Expected SW: 6D00

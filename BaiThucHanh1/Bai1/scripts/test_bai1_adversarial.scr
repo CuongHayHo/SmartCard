@@ -1,0 +1,177 @@
+// =============================================================================
+// ADVERSARIAL APDU TEST SCRIPT FOR BAI 1 APPLET
+// Package: baithuchanh1.bai1 | AID: 11 22 33 44 55 01 01
+// Target: Bai1Applet ("Xin chao, KMA")
+// =============================================================================
+
+/select 11223344550101
+
+// =============================================================================
+// TIER 1 - POSITIVE FUNCTIONAL TESTS & WILDCARD/EXTENDED LE
+// =============================================================================
+
+// TC-T1-ADV-01: Standard request with exact Le=13 (0x0D)
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-ADV-02: Request with Le=0 (256-byte wildcard)
+/send A001000000
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-ADV-03: Case 1 Short APDU (no Le field)
+/send A0010000
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-ADV-04: Idempotence test run 1
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T1-ADV-05: Idempotence test run 2
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// =============================================================================
+// TIER 2 - ADVERSARIAL DEFENSE: INVALID CLA (EXPECT 6E00)
+// =============================================================================
+
+// TC-T2-ADV-CLA-01: Invalid CLA 0x00
+/send 000100000D
+// Expected SW: 6E00
+
+// TC-T2-ADV-CLA-02: Invalid CLA 0x80
+/send 800100000D
+// Expected SW: 6E00
+
+// TC-T2-ADV-CLA-03: Invalid CLA 0xFF
+/send FF0100000D
+// Expected SW: 6E00
+
+// TC-T2-ADV-CLA-05: Invalid CLA 0x90
+/send 900100000D
+// Expected SW: 6E00
+
+// TC-T2-ADV-CLA-06: Invalid CLA 0xA1
+/send A10100000D
+// Expected SW: 6E00
+
+// =============================================================================
+// TIER 2 - ADVERSARIAL DEFENSE: INVALID INS (EXPECT 6D00)
+// =============================================================================
+
+// TC-T2-ADV-INS-01: Invalid INS 0x00
+/send A00000000D
+// Expected SW: 6D00
+
+// TC-T2-ADV-INS-02: Invalid INS 0x02
+/send A00200000D
+// Expected SW: 6D00
+
+// TC-T2-ADV-INS-03: Invalid INS 0x03
+/send A00300000D
+// Expected SW: 6D00
+
+// TC-T2-ADV-INS-04: Invalid INS 0x10
+/send A01000000D
+// Expected SW: 6D00
+
+// TC-T2-ADV-INS-05: Invalid INS 0x20
+/send A02000000D
+// Expected SW: 6D00
+
+// TC-T2-ADV-INS-06: Invalid INS 0x7F
+/send A07F00000D
+// Expected SW: 6D00
+
+// TC-T2-ADV-INS-07: Invalid INS 0x80
+/send A08000000D
+// Expected SW: 6D00
+
+// TC-T2-ADV-INS-08: Invalid INS 0xFE
+/send A0FE00000D
+// Expected SW: 6D00
+
+// TC-T2-ADV-INS-09: Invalid INS 0xFF
+/send A0FF00000D
+// Expected SW: 6D00
+
+// =============================================================================
+// TIER 2 - ADVERSARIAL DEFENSE: INVALID P1/P2 PARAMETERS (EXPECT 6A86)
+// =============================================================================
+
+// TC-T2-ADV-P1-01: Non-zero P1 = 0x01
+/send A00101000D
+// Expected SW: 6A86
+
+// TC-T2-ADV-P1-02: Non-zero P1 = 0x7F
+/send A0017F000D
+// Expected SW: 6A86
+
+// TC-T2-ADV-P1-03: Non-zero P1 = 0x80
+/send A00180000D
+// Expected SW: 6A86
+
+// TC-T2-ADV-P1-04: Non-zero P1 = 0xFF
+/send A001FF000D
+// Expected SW: 6A86
+
+// TC-T2-ADV-P2-01: Non-zero P2 = 0x01
+/send A00100010D
+// Expected SW: 6A86
+
+// TC-T2-ADV-P2-02: Non-zero P2 = 0x7F
+/send A001007F0D
+// Expected SW: 6A86
+
+// TC-T2-ADV-P2-03: Non-zero P2 = 0x80
+/send A00100800D
+// Expected SW: 6A86
+
+// TC-T2-ADV-P2-04: Non-zero P2 = 0xFF
+/send A00100FF0D
+// Expected SW: 6A86
+
+// TC-T2-ADV-P1P2-01: Non-zero both P1=0x01, P2=0x01
+/send A00101010D
+// Expected SW: 6A86
+
+// TC-T2-ADV-P1P2-02: Non-zero both P1=0xFF, P2=0xFF
+/send A001FFFF0D
+// Expected SW: 6A86
+
+// =============================================================================
+// TIER 2 - ADVERSARIAL DEFENSE: LE NHO HON DO DAI THAT
+// =============================================================================
+
+// TC-T2-ADV-LE-01: Le nho hon do dai that, the T=0 bao lai do dai dung (6Cxx)
+/send A001000001
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T2-ADV-LE-02: Le nho hon do dai that, the T=0 bao lai do dai dung (6Cxx)
+/send A001000005
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T2-ADV-LE-03: Le nho hon do dai that, the T=0 bao lai do dai dung (6Cxx)
+/send A00100000C
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// =============================================================================
+// TIER 4 - RECOVERY AFTER SUSTAINED ADVERSARIAL ATTACK
+// =============================================================================
+
+// TC-T4-ADV-REC-01: Valid request following wrong Le and invalid headers
+/send A00100000D
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000
+
+// TC-T4-ADV-REC-02: Another valid request to verify consistent state
+/send A001000000
+// Expected Data: 58696E206368616F2C204B4D41
+// Expected SW: 9000

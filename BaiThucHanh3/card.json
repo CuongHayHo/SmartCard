@@ -1,0 +1,9 @@
+{
+  "packages": [
+    { "name": "bai3_Transaction", "aid": "112233445503",
+      "applets": {
+        "Applet1": "11223344550301",
+        "Applet2": "11223344550302"
+      } }
+  ]
+}
